@@ -5,16 +5,16 @@ import {
   forwardRef,
   ForwardedRef,
   ReactNode,
-} from 'react';
-import clsx from 'clsx';
+} from "react";
+import clsx from "clsx";
 
 // Local Imports
-import { ColorType } from '@/constants/app';
-import { setThisClass } from '@/utils/setThisClass';
+import { ColorType } from "@/constants/app";
+import { setThisClass } from "@/utils/setThisClass";
 
 // ----------------------------------------------------------------------
 
-type Variant = 'default' | 'soft';
+type Variant = "default" | "soft";
 
 export type ProgressProps = {
   children?: ReactNode;
@@ -30,70 +30,74 @@ export type ProgressProps = {
     root?: string;
     bar?: string;
   };
-  animationDuration?: CSSProperties['animationDuration'];
+  animationDuration?: CSSProperties["animationDuration"];
   style?: CSSProperties;
   rootProps?: Record<string, any>;
-} & ComponentPropsWithoutRef<'div'>;
+} & ComponentPropsWithoutRef<"div">;
 
-const Progress = forwardRef((props: ProgressProps, ref: ForwardedRef<HTMLDivElement>) => {
-  const {
-    children,
-    value = 0,
-    showRail = true,
-    isActive = false,
-    isIndeterminate = false,
-    unstyled = false,
-    color = 'neutral',
-    variant = 'default',
-    className,
-    classNames,
-    animationDuration,
-    style = {},
-    rootProps = {},
-    ...rest
-  } = props;
+const Progress = forwardRef(
+  (props: ProgressProps, ref: ForwardedRef<HTMLDivElement>) => {
+    const {
+      children,
+      value = 0,
+      showRail = true,
+      isActive = false,
+      isIndeterminate = false,
+      unstyled = false,
+      color = "neutral",
+      variant = "default",
+      className,
+      classNames,
+      animationDuration,
+      style = {},
+      rootProps = {},
+      ...rest
+    } = props;
 
-  return (
-    <div
-      {...rootProps}
-      className={clsx(
-        'progress-rail',
-        showRail &&
-          !unstyled && [
-            color === 'neutral' || variant !== 'soft'
-              ? 'bg-gray-150 dark:bg-dark-500'
-              : [setThisClass(color), 'bg-this/[.15] dark:bg-this-light/25'],
-          ],
-        className,
-        classNames?.root,
-      )}
-    >
+    return (
       <div
-        ref={ref}
-        {...rest}
+        {...rootProps}
         className={clsx(
-          'progress relative rounded-full transition-[width] ease-out',
-          !unstyled && [
-            color === 'neutral'
-              ? 'dark:bg-dark-400 bg-gray-500'
-              : [setThisClass(color), 'bg-this dark:bg-this-light'],
-          ],
-          isActive && 'is-active',
-          isIndeterminate ? 'is-indeterminate' : 'flex items-center justify-end leading-none',
-          classNames?.bar,
+          "progress-rail",
+          showRail &&
+            !unstyled && [
+              color === "neutral" || variant !== "soft"
+                ? "bg-gray-150 dark:bg-dark-500"
+                : [setThisClass(color), "bg-this/[.15] dark:bg-this-light/25"],
+            ],
+          className,
+          classNames?.root,
         )}
-        style={{
-          width: isIndeterminate ? '100%' : `${value}%`,
-          animationDuration,
-          ...style,
-        }}
       >
-        {children}
+        <div
+          ref={ref}
+          {...rest}
+          className={clsx(
+            "progress relative rounded-full transition-[width] ease-out",
+            !unstyled && [
+              color === "neutral"
+                ? "dark:bg-dark-400 bg-gray-500"
+                : [setThisClass(color), "bg-this dark:bg-this-light"],
+            ],
+            isActive && "is-active",
+            isIndeterminate
+              ? "is-indeterminate"
+              : "flex items-center justify-end leading-none",
+            classNames?.bar,
+          )}
+          style={{
+            width: isIndeterminate ? "100%" : `${value}%`,
+            animationDuration,
+            ...style,
+          }}
+        >
+          {children}
+        </div>
       </div>
-    </div>
-  );
-});
+    );
+  },
+);
 
-Progress.displayName = 'Progress';
+Progress.displayName = "Progress";
 
 export { Progress };

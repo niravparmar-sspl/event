@@ -1,5 +1,5 @@
-import { RouteObject } from 'react-router';
-import GhostGuard from '@/middleware/GhostGuard';
+import { RouteObject } from "react-router";
+import GhostGuard from "@/middleware/GhostGuard";
 
 /**
  * Ghost routes configuration
@@ -7,13 +7,13 @@ import GhostGuard from '@/middleware/GhostGuard';
  * Used for authentication pages like login, signup, etc.
  */
 const ghostRoutes: RouteObject = {
-  id: 'ghost',
+  id: "ghost",
   Component: GhostGuard,
   children: [
     {
-      path: 'login',
+      path: "login",
       lazy: async () => ({
-        Component: (await import('@/app/pages/Auth')).default,
+        Component: (await import("@/app/pages/Auth")).default,
       }),
     },
     // Add additional ghost routes as needed

@@ -1,11 +1,11 @@
-import { useRef, useState } from 'react';
-import { flushSync } from 'react-dom';
+import { useRef, useState } from "react";
+import { flushSync } from "react-dom";
 
-import { mergeRefs, useDidUpdate } from './index';
-import { CSSProperties } from 'react';
+import { mergeRefs, useDidUpdate } from "./index";
+import { CSSProperties } from "react";
 
 function getAutoHeightDuration(height: number | string) {
-  if (!height || typeof height === 'string') {
+  if (!height || typeof height === "string") {
     return 0;
   }
   const constant = height / 36;
@@ -13,12 +13,14 @@ function getAutoHeightDuration(height: number | string) {
 }
 
 export function getElementHeight(
-  el: React.RefObject<HTMLElement | null> | { current?: { scrollHeight: number } },
+  el:
+    | React.RefObject<HTMLElement | null>
+    | { current?: { scrollHeight: number } },
 ) {
-  return el?.current ? el.current.scrollHeight : 'auto';
+  return el?.current ? el.current.scrollHeight : "auto";
 }
 
-const raf = typeof window !== 'undefined' && window.requestAnimationFrame;
+const raf = typeof window !== "undefined" && window.requestAnimationFrame;
 
 export interface UseCollapse {
   opened: boolean;
@@ -38,20 +40,24 @@ interface GetCollapseProps {
 
 export function useCollapse({
   transitionDuration,
-  transitionTimingFunction = 'ease',
+  transitionTimingFunction = "ease",
   onTransitionEnd = () => {},
   opened,
-  min = '0px',
+  min = "0px",
 }: UseCollapse): (props?: GetCollapseProps) => Record<string, any> {
   const el = useRef<HTMLElement | null>(null);
   const collapsedHeight = min;
   const collapsedStyles = {
-    display: min === '0px' ? 'none' : undefined,
+    display: min === "0px" ? "none" : undefined,
     height: collapsedHeight,
-    overflow: 'hidden',
+    overflow: "hidden",
   };
-  const [styles, setStylesRaw] = useState<CSSProperties>(opened ? {} : collapsedStyles);
-  const setStyles = (newStyles: object | ((oldStyles: object) => object)): void => {
+  const [styles, setStylesRaw] = useState<CSSProperties>(
+    opened ? {} : collapsedStyles,
+  );
+  const setStyles = (
+    newStyles: object | ((oldStyles: object) => object),
+  ): void => {
     flushSync(() => setStylesRaw(newStyles));
   };
 
@@ -69,13 +75,13 @@ export function useCollapse({
   }
 
   useDidUpdate(() => {
-    if (typeof raf === 'function') {
+    if (typeof raf === "function") {
       if (opened) {
         raf(() => {
           mergeStyles({
-            willChange: 'height',
-            display: 'block',
-            overflow: 'hidden',
+            willChange: "height",
+            display: "block",
+            overflow: "hidden",
           });
           raf(() => {
             const height = getElementHeight(el);
@@ -87,17 +93,19 @@ export function useCollapse({
           const height = getElementHeight(el);
           mergeStyles({
             ...getTransitionStyles(height),
-            willChange: 'height',
+            willChange: "height",
             height,
           });
-          raf(() => mergeStyles({ height: collapsedHeight, overflow: 'hidden' }));
+          raf(() =>
+            mergeStyles({ height: collapsedHeight, overflow: "hidden" }),
+          );
         });
       }
     }
   }, [opened]);
 
   const handleTransitionEnd = (e: React.TransitionEvent): void => {
-    if (e.target !== el.current || e.propertyName !== 'height') {
+    if (e.target !== el.current || e.propertyName !== "height") {
       return;
     }
 
@@ -117,14 +125,18 @@ export function useCollapse({
     }
   };
 
-  function getCollapseProps({ style = {}, refKey = 'ref', ...rest }: GetCollapseProps = {}) {
+  function getCollapseProps({
+    style = {},
+    refKey = "ref",
+    ...rest
+  }: GetCollapseProps = {}) {
     const theirRef: any = rest[refKey];
     return {
-      'aria-hidden': !opened,
+      "aria-hidden": !opened,
       ...rest,
       [refKey]: mergeRefs(el, theirRef),
       onTransitionEnd: handleTransitionEnd,
-      style: { boxSizing: 'border-box', ...style, ...styles },
+      style: { boxSizing: "border-box", ...style, ...styles },
     };
   }
 

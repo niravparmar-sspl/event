@@ -1,78 +1,78 @@
 // Import Dependencies
-import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router';
+import { useState, useEffect } from "react";
+import { useNavigate } from "react-router";
 
 // Local Imports
-import { Highlight } from '@/components/shared/Highlight';
-import { Page } from '@/components/shared/Page';
-import { Card, Badge } from '@/components/ui';
-import { MapPinIcon } from '@heroicons/react/20/solid';
+import { Highlight } from "@/components/shared/Highlight";
+import { Page } from "@/components/shared/Page";
+import { Card, Badge } from "@/components/ui";
+import { MapPinIcon } from "@heroicons/react/20/solid";
 const basePath = import.meta.env.BASE_URL;
 const dealers = [
   {
     id: 1,
-    name: 'Jaguar Auto',
-    location: 'Los Angeles, CA, USA',
+    name: "Jaguar Auto",
+    location: "Los Angeles, CA, USA",
     logo: `${basePath}images/Delears/GetEventLogo-bgremove.png`,
-    status: 'operational',
-    statusText: 'Operational',
+    status: "operational",
+    statusText: "Operational"
   },
   {
     id: 2,
-    name: 'Porsche Auto',
-    location: 'San Francisco, CA, USA',
+    name: "Porsche Auto",
+    location: "San Francisco, CA, USA",
     logo: `${basePath}images/Delears/GetEventLogo.jpg`,
-    status: 'not-operational',
-    statusText: 'Not Operational',
+    status: "not-operational",
+    statusText: "Not Operational"
   },
   {
     id: 3,
-    name: 'Volvo',
-    location: 'Central Park, New York, NY, USA',
+    name: "Volvo",
+    location: "Central Park, New York, NY, USA",
     logo: `${basePath}images/Delears/GetEventLogo1.png`,
-    status: 'operational',
-    statusText: 'Operational',
+    status: "operational",
+    statusText: "Operational"
   },
   {
     id: 4,
     name: "GVK-Dealer's",
-    location: 'USS Midway Museum, North Drive',
+    location: "USS Midway Museum, North Drive",
     logo: `${basePath}images/Delears/GetEventLogo2.png`,
-    status: 'operational',
-    statusText: 'Operational',
+    status: "operational",
+    statusText: "Operational"
   },
   {
     id: 5,
-    name: 'Test dealer ast',
-    location: 'Ahmedabad, Gujarat, India',
+    name: "Test dealer ast",
+    location: "Ahmedabad, Gujarat, India",
     logo: `${basePath}images/Delears/GetEventLogo3.png`,
-    status: 'operational',
-    statusText: 'Operational',
+    status: "operational",
+    statusText: "Operational"
   },
   {
     id: 6,
-    name: 'Test dealer ast',
-    location: 'Ahmedabad, Gujarat, India',
+    name: "Test dealer ast",
+    location: "Ahmedabad, Gujarat, India",
     logo: `${basePath}images/Delears/GetEventLogo.jpg`,
-    status: 'operational',
-    statusText: 'Operational',
+    status: "operational",
+    statusText: "Operational"
   },
   {
     id: 7,
-    name: 'Test dealer ast',
-    location: 'Ahmedabad, Gujarat, India',
+    name: "Test dealer ast",
+    location: "Ahmedabad, Gujarat, India",
     logo: `${basePath}images/Delears/GetEventLogo3.png`,
-    status: 'operational',
-    statusText: 'Operational',
+    status: "operational",
+    statusText: "Operational"
   },
   {
     id: 8,
-    name: 'Test dealer ast',
-    location: 'Ahmedabad, Gujarat, India',
+    name: "Test dealer ast",
+    location: "Ahmedabad, Gujarat, India",
     logo: `${basePath}images/Delears/GetEventLogo2.png`,
-    status: 'operational',
-    statusText: 'Operational',
-  },
+    status: "operational",
+    statusText: "Operational"
+  }
 ];
 
 // ----------------------------------------------------------------------
@@ -123,31 +123,37 @@ export default function Events() {
             <div
               key={dealer.id}
               className="relative animate-fade-in"
-              style={{
+              style={{ 
                 animationDelay: `${index * 100}ms`,
-                animationFillMode: 'both',
+                animationFillMode: 'both'
               }}
               //onMouseEnter={() => setHoveredCard(dealer.id)}
               //onMouseLeave={() => setHoveredCard(null)}
             >
-              <Card
+              <Card 
                 className={`flex items-center grow flex-col p-4 sm:p-5 cursor-pointer transition-all duration-300 transform hover:scale-105 hover:-translate-y-2 ${
-                  selectedEvent === dealer.id
-                    ? 'ring-2 ring-primary-500 ring-offset-2 scale-105'
+                  selectedEvent === dealer.id 
+                    ? 'ring-2 ring-primary-500 ring-offset-2 scale-105' 
                     : 'hover:shadow-xl hover:shadow-primary-800/10'
                 }`}
                 onClick={() => handleEventClick(dealer.id)}
               >
                 {/* Status Badge - Only show for Not Operational */}
-                {dealer.status === 'not-operational' && (
+                {dealer.status === "not-operational" && (
                   <div className="absolute top-3 right-3 z-10">
-                    <Badge color="error">{dealer.statusText}</Badge>
+                    <Badge 
+                      color="error"
+                    >
+                      {dealer.statusText}
+                    </Badge>
                   </div>
                 )}
 
                 {/* Header with Title */}
                 <div className="w-full mb-3">
-                  <h3 className="dark:text-dark-100 text-base font-medium text-gray-800 transition-colors duration-200 hover:text-primary-600">
+                  <h3 
+                    className="dark:text-dark-100 text-base font-medium text-gray-800 transition-colors duration-200 hover:text-primary-600"
+                  >
                     <Highlight query={''}>{dealer.name}</Highlight>
                   </h3>
                 </div>
@@ -162,14 +168,16 @@ export default function Events() {
                 </div>
 
                 {/* Divider */}
-                <div
+                <div 
                   className="mb-4 h-px bg-gray-200 dark:bg-dark-500 w-full animate-expand"
                   style={{ animationDelay: `${index * 100 + 300}ms` }}
                 />
 
                 {/* Location */}
                 <div className="flex items-center justify-left w-full">
-                  <div className="text-primary-500 dark:text-primary-400 flex size-6 shrink-0 items-center justify-center rounded-lg transition-transform duration-500 hover:rotate-360">
+                  <div 
+                    className="text-primary-500 dark:text-primary-400 flex size-6 shrink-0 items-center justify-center rounded-lg transition-transform duration-500 hover:rotate-360"
+                  >
                     <MapPinIcon className="text-gray-500 dark:text-dark-100 size-5" />
                   </div>
                   <div>
@@ -183,6 +191,7 @@ export default function Events() {
           ))}
         </div>
       </div>
+
     </Page>
   );
-}
+} 

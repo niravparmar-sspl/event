@@ -1,16 +1,21 @@
 // Import Dependencies
-import { Combobox, ComboboxInput, ComboboxOption, ComboboxOptions } from '@headlessui/react';
-import { MagnifyingGlassIcon } from '@heroicons/react/20/solid';
-import clsx from 'clsx';
-import { useEffect, useRef, ElementType, ReactElement, useState } from 'react';
+import {
+  Combobox,
+  ComboboxInput,
+  ComboboxOption,
+  ComboboxOptions,
+} from "@headlessui/react";
+import { MagnifyingGlassIcon } from "@heroicons/react/20/solid";
+import clsx from "clsx";
+import { useEffect, useRef, ElementType, ReactElement, useState } from "react";
 
 // Local Imports
-import { Badge, Button, Checkbox, Input } from '@/components/ui';
-import { useFuse } from '@/hooks';
-import { ResponsiveFilter } from './ResponsiveFilter';
-import { useBreakpointsContext } from '@/app/contexts/breakpoint/context';
-import { Column } from '@tanstack/react-table';
-import { XMarkIcon } from '@heroicons/react/24/outline';
+import { Badge, Button, Checkbox, Input } from "@/components/ui";
+import { useFuse } from "@/hooks";
+import { ResponsiveFilter } from "./ResponsiveFilter";
+import { useBreakpointsContext } from "@/app/contexts/breakpoint/context";
+import { Column } from "@tanstack/react-table";
+import { XMarkIcon } from "@heroicons/react/24/outline";
 
 // ----------------------------------------------------------------------
 
@@ -37,8 +42,8 @@ export function FacedtedFilter({
   column,
   title,
   options,
-  labelField = 'label',
-  valueField = 'value',
+  labelField = "label",
+  valueField = "value",
   Icon,
   renderPrefix,
   showCheckbox = true,
@@ -46,18 +51,19 @@ export function FacedtedFilter({
   selectedValue,
   onChange,
 }: FacetedFilterProps) {
+
   // eslint-disable-next-line react-hooks/exhaustive-deps
 
   useEffect(() => {
-    if (selectedValue && selectedValue.length > 0) {
-      column?.setFilterValue(selectedValue);
-    }
+      if (selectedValue && selectedValue.length > 0) {
+        column?.setFilterValue(selectedValue);
+      }
   }, [selectedValue, column]);
 
-  const selectedValues = (column?.getFilterValue() as string[]) || [];
+  const selectedValues = column?.getFilterValue() as string[] || [];
   const [ddlValue, setddlValue] = useState<string[]>(selectedValue || selectedValues || []);
   const selectedItems = options?.filter((o: FilterOption) =>
-    ddlValue.includes(o[valueField as string]),
+    ddlValue.includes(o[valueField as string])
   );
 
   return (
@@ -74,15 +80,17 @@ export function FacedtedFilter({
               <Badge className="lg:hidden">{selectedItems.length}</Badge>
 
               {selectedItems.length > 2 ? (
-                <Badge className="max-lg:hidden">{selectedItems.length} selected</Badge>
+                <Badge className="max-lg:hidden">
+                  {selectedItems.length} selected
+                </Badge>
               ) : (
                 <div className="hidden gap-1 lg:flex">
                   {selectedItems.map((val: FilterOption) => (
                     <Badge key={val[valueField as string]} className="gap-1">
                       {val.icon && <val.icon className="size-4 stroke-1" />}
                       <span>{val[labelField as string]}</span>
-                      <XMarkIcon
-                        className="size-4 stroke-1 cursor-pointer text-gray-600 hover:text-gray-800 dark:hover:text-dark-200"
+                      <XMarkIcon 
+                        className="size-4 stroke-1 cursor-pointer text-gray-600 hover:text-gray-800 dark:hover:text-dark-200" 
                         onClick={(e) => {
                           e.stopPropagation();
                           const newSelected = selectedItems
@@ -115,7 +123,7 @@ export function FacedtedFilter({
           onChange: (value) => {
             setddlValue(value);
             onChange?.(value);
-          },
+          }
         }}
       />
     </ResponsiveFilter>
@@ -131,8 +139,9 @@ function ComboboxFilter({
   renderPrefix,
   showCheckbox,
   selectedValue,
-  onChange,
+  onChange
 }: FacetedFilterProps) {
+
   const inputRef = useRef<HTMLInputElement>(null);
   const {
     result: filteredItems,
@@ -146,7 +155,7 @@ function ComboboxFilter({
 
   const { smAndUp } = useBreakpointsContext();
   const facets = column?.getFacetedUniqueValues();
-  const selectedValues = (column?.getFilterValue() as string[]) || [];
+  const selectedValues = column?.getFilterValue() as string[] || [];
   const currentSelectedValues = selectedValue || selectedValues || [];
 
   useEffect(() => {
@@ -158,14 +167,14 @@ function ComboboxFilter({
 
   return (
     <Combobox
-      value={options?.filter((o: FilterOption) =>
-        currentSelectedValues.includes(o[valueField as string]),
-      )}
-      onChange={(selectedItems: FilterOption[]) => {
-        const newValues = selectedItems.map((item) => item[valueField as string]);
-        onChange?.(newValues);
-        console.log('Selected Values:', newValues);
-      }}
+      value={options?.filter((o: FilterOption) => currentSelectedValues.includes(o[valueField as string]))}
+      onChange={
+        (selectedItems: FilterOption[]) => {
+          const newValues = selectedItems.map((item) => item[valueField as string]);
+          onChange?.(newValues);
+          console.log("Selected Values:", newValues);
+        }
+      }
       multiple
     >
       <div className="relative flex flex-col h-[366px] sm:h-auto sm:max-h-80 sm:w-56">
@@ -182,8 +191,11 @@ function ComboboxFilter({
           />
         </div>
 
-        <ComboboxOptions static className="h-auto w-full overflow-y-auto py-1 outline-hidden">
-          {filteredItems.length === 0 && query !== '' ? (
+        <ComboboxOptions
+          static
+          className="h-auto w-full overflow-y-auto py-1 outline-hidden"
+        >
+          {filteredItems.length === 0 && query !== "" ? (
             <div className="relative cursor-default select-none px-2.5 py-2 text-gray-800 dark:text-dark-100">
               Nothing found for {query}
             </div>
@@ -193,8 +205,8 @@ function ComboboxFilter({
                 key={refIndex}
                 className={({ focus }: { focus: boolean }) =>
                   clsx(
-                    'relative cursor-pointer select-none px-2.5 py-2 text-gray-800 outline-hidden transition-colors dark:text-dark-100',
-                    focus && 'bg-gray-100 dark:bg-dark-600',
+                    "relative cursor-pointer select-none px-2.5 py-2 text-gray-800 outline-hidden transition-colors dark:text-dark-100",
+                    focus && "bg-gray-100 dark:bg-dark-600",
                   )
                 }
                 value={item}

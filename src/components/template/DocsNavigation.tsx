@@ -1,12 +1,16 @@
 // Import Dependencies
-import { NavLink } from 'react-router';
-import clsx from 'clsx';
-import { Bars2Icon, ListBulletIcon, XMarkIcon } from '@heroicons/react/24/outline';
+import { NavLink } from "react-router";
+import clsx from "clsx";
+import {
+  Bars2Icon,
+  ListBulletIcon,
+  XMarkIcon,
+} from "@heroicons/react/24/outline";
 
 // Local Imports
-import { useBreakpointsContext } from '@/app/contexts/breakpoint/context';
-import { useDisclosure } from '@/hooks';
-import { Button } from '@/components/ui';
+import { useBreakpointsContext } from "@/app/contexts/breakpoint/context";
+import { useDisclosure } from "@/hooks";
+import { Button } from "@/components/ui";
 
 // ----------------------------------------------------------------------
 
@@ -36,7 +40,12 @@ export function DocsNavigation({ prefix, items, title }: DocsNavigationProps) {
     return (
       <>
         <div className="fixed bottom-3 right-3 z-10 rounded-full bg-white dark:bg-dark-700">
-          <Button onClick={open} color="primary" className="size-14 rounded-full" isIcon>
+          <Button
+            onClick={open}
+            color="primary"
+            className="size-14 rounded-full"
+            isIcon
+          >
             <Bars2Icon className="size-7" />
           </Button>
         </div>
@@ -48,7 +57,12 @@ export function DocsNavigation({ prefix, items, title }: DocsNavigationProps) {
                 <ListBulletIcon className="size-6" />
                 <span>{title}</span>
               </h3>
-              <Button onClick={close} isIcon variant="flat" className="size-6 rounded-full">
+              <Button
+                onClick={close}
+                isIcon
+                variant="flat"
+                className="size-6 rounded-full"
+              >
                 <XMarkIcon className="size-4.5" />
               </Button>
             </div>
@@ -77,7 +91,12 @@ export function DocsNavigation({ prefix, items, title }: DocsNavigationProps) {
       </h3>
       <div className="custom-scrollbar mt-3 flex h-full min-w-0 flex-col overflow-y-auto">
         {items.map((item: NavigationItem) => (
-          <Item key={item.path} prefix={prefix} path={item.path} label={item.label} />
+          <Item
+            key={item.path}
+            prefix={prefix}
+            path={item.path}
+            label={item.label}
+          />
         ))}
       </div>
     </div>
@@ -90,10 +109,10 @@ function Item({ path, label, prefix, ...rest }: ItemProps) {
       to={`${prefix}/${path}`}
       className={({ isActive }: { isActive: boolean }) =>
         clsx(
-          'relative inline-flex h-9 min-w-0 shrink-0 items-center border-l px-3 transition-colors',
+          "relative inline-flex h-9 min-w-0 shrink-0 items-center border-l px-3 transition-colors",
           isActive
-            ? 'this:primary border-current bg-this-darker/[.08] font-medium text-this-darker dark:bg-this-lighter/10 dark:text-this-lighter'
-            : 'dark:border-dark-600',
+            ? "this:primary border-current bg-this-darker/[.08] font-medium text-this-darker dark:bg-this-lighter/10 dark:text-this-lighter"
+            : "dark:border-dark-600",
         )
       }
       {...rest}

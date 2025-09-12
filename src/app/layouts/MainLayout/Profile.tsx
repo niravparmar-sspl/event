@@ -1,16 +1,21 @@
 // Import Dependencies
-import { Popover, PopoverButton, PopoverPanel, Transition } from '@headlessui/react';
+import {
+  Popover,
+  PopoverButton,
+  PopoverPanel,
+  Transition,
+} from "@headlessui/react";
 import {
   ArrowLeftStartOnRectangleIcon,
   ChatBubbleLeftIcon,
   Cog6ToothIcon,
-} from '@heroicons/react/24/outline';
-import { TbCoins, TbUser, TbUsersGroup } from 'react-icons/tb';
-import { Link } from 'react-router';
+} from "@heroicons/react/24/outline";
+import { TbCoins, TbUser, TbUsersGroup } from "react-icons/tb";
+import { Link } from "react-router";
 
 // Local Imports
-import { Avatar, AvatarDot, Button } from '@/components/ui';
-import { ColorType } from '@/constants/app';
+import { Avatar, AvatarDot, Button } from "@/components/ui";
+import { ColorType } from "@/constants/app";
 
 // Define Link Types
 interface LinkItem {
@@ -24,44 +29,44 @@ interface LinkItem {
 
 const links: LinkItem[] = [
   {
-    id: '1',
-    title: 'Profile',
-    description: 'Your profile Setting',
-    to: '/settings/general',
+    id: "1",
+    title: "Profile",
+    description: "Your profile Setting",
+    to: "/settings/general",
     Icon: TbUser,
-    color: 'warning',
+    color: "warning",
   },
   {
-    id: '2',
-    title: 'Messages',
-    description: 'Your messages and tasks',
-    to: '/apps/chat',
+    id: "2",
+    title: "Messages",
+    description: "Your messages and tasks",
+    to: "/apps/chat",
     Icon: ChatBubbleLeftIcon,
-    color: 'info',
+    color: "info",
   },
   {
-    id: '3',
-    title: 'Team',
-    description: 'Your team members',
-    to: '#',
+    id: "3",
+    title: "Team",
+    description: "Your team members",
+    to: "#",
     Icon: TbUsersGroup,
-    color: 'secondary',
+    color: "secondary",
   },
   {
-    id: '4',
-    title: 'Billing',
-    description: 'Your billing information',
-    to: '/settings/billing',
+    id: "4",
+    title: "Billing",
+    description: "Your billing information",
+    to: "/settings/billing",
     Icon: TbCoins,
-    color: 'error',
+    color: "error",
   },
   {
-    id: '5',
-    title: 'Settings',
-    description: 'Webapp settings',
-    to: '/settings/appearance',
+    id: "5",
+    title: "Settings",
+    description: "Webapp settings",
+    to: "/settings/appearance",
     Icon: Cog6ToothIcon,
-    color: 'success',
+    color: "success",
   },
 ];
 
@@ -76,8 +81,11 @@ export function Profile() {
         role="button"
         src="/images/200x200.png"
         alt="Profile"
-        indicator={<AvatarDot color="success" className="ltr:right-0 rtl:left-0" />}
+        indicator={
+          <AvatarDot color="success" className="ltr:right-0 rtl:left-0" />
+        }
         className="cursor-pointer"
+
       />
       <Transition
         enter="duration-200 ease-out"
@@ -88,14 +96,18 @@ export function Profile() {
         leaveTo="translate-x-2 opacity-0"
       >
         <PopoverPanel
-          anchor={{ to: 'right end', gap: 12 }}
+          anchor={{ to: "right end", gap: 12 }}
           className="z-70 flex w-64 flex-col rounded-lg border border-gray-150 bg-white shadow-soft transition dark:border-dark-600 dark:bg-dark-700 dark:shadow-none"
         >
           {({ close }) => (
             <>
               {/* User Info */}
               <div className="flex items-center gap-4 rounded-t-lg bg-gray-100 px-4 py-5 dark:bg-dark-800">
-                <Avatar size={14} src="/images/200x200.png" alt="Profile" />
+                <Avatar
+                  size={14}
+                  src="/images/200x200.png"
+                  alt="Profile"
+                />
                 <div>
                   <Link
                     className="text-base font-medium text-gray-700 hover:text-primary-600 focus:text-primary-600 dark:text-dark-100 dark:hover:text-primary-400 dark:focus:text-primary-400"
@@ -121,7 +133,7 @@ export function Profile() {
                     <Avatar
                       size={8}
                       initialColor={link.color}
-                      classNames={{ display: 'rounded-lg' }}
+                      classNames={{ display: "rounded-lg" }}
                     >
                       <link.Icon className="size-4.5" />
                     </Avatar>

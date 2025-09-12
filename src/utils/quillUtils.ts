@@ -1,4 +1,4 @@
-import Quill from 'quill';
+import Quill from "quill";
 
 /**
  * Converts an HTML string to a Quill Delta object.
@@ -8,16 +8,16 @@ import Quill from 'quill';
  * @throws If the input HTML is not a string.
  */
 export function htmlToDelta(html: string) {
-  if (typeof html !== 'string') {
-    throw new TypeError('The input HTML must be a string.');
+  if (typeof html !== "string") {
+    throw new TypeError("The input HTML must be a string.");
   }
 
   // Create a temporary container
-  const container = document.createElement('div');
+  const container = document.createElement("div");
   Object.assign(container.style, {
-    position: 'absolute',
-    visibility: 'hidden',
-    height: '0',
+    position: "absolute",
+    visibility: "hidden",
+    height: "0",
   });
   document.body.appendChild(container);
 
@@ -25,7 +25,7 @@ export function htmlToDelta(html: string) {
   try {
     // Initialize Quill instance
     const quill = new Quill(container, {
-      theme: 'bubble',
+      theme: "bubble",
       modules: {
         clipboard: {
           matchVisual: false,
@@ -56,9 +56,9 @@ export function isDeltaNotEmpty(delta: any): boolean {
   }
 
   return delta.ops.some((op: any) => {
-    if (typeof op.insert === 'string') {
-      return op.insert.trim() !== '';
+    if (typeof op.insert === "string") {
+      return op.insert.trim() !== "";
     }
-    return typeof op.insert === 'object' && op.insert !== null;
+    return typeof op.insert === "object" && op.insert !== null;
   });
 }

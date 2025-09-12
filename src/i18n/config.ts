@@ -1,30 +1,30 @@
 // Import Dependencies
-import i18n from 'i18next';
-import { initReactI18next } from 'react-i18next';
-import LanguageDetector from 'i18next-browser-languagedetector';
+import i18n from "i18next";
+import { initReactI18next } from "react-i18next";
+import LanguageDetector from "i18next-browser-languagedetector";
 
 // Local Imports
-import { type LocaleCode, supportedLanguages } from './langs';
+import { type LocaleCode, supportedLanguages } from "./langs";
 
 // ----------------------------------------------------------------------
 
-export const defaultLang: LocaleCode = 'en';
-export const fallbackLang: LocaleCode = 'en';
+export const defaultLang: LocaleCode = "en";
+export const fallbackLang: LocaleCode = "en";
 
 i18n
   .use(LanguageDetector)
   .use(initReactI18next)
   .init({
     detection: {
-      order: ['localStorage', 'navigator'],
-      lookupLocalStorage: 'i18nextLng',
-      lookupSessionStorage: 'i18nextLng',
+      order: ["localStorage", "navigator"],
+      lookupLocalStorage: "i18nextLng",
+      lookupSessionStorage: "i18nextLng",
     },
     fallbackLng: fallbackLang,
-    lng: localStorage.getItem('i18nextLng') || defaultLang,
+    lng: localStorage.getItem("i18nextLng") || defaultLang,
     supportedLngs: supportedLanguages,
-    ns: ['translations'],
-    defaultNS: 'translations',
+    ns: ["translations"],
+    defaultNS: "translations",
     interpolation: {
       escapeValue: false,
     },

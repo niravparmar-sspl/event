@@ -1,12 +1,16 @@
 // Import Dependencies
-import { Radio, RadioGroup } from '@headlessui/react';
-import { ComputerDesktopIcon, MoonIcon, SunIcon } from '@heroicons/react/24/outline';
-import clsx from 'clsx';
+import { Radio, RadioGroup } from "@headlessui/react";
+import {
+  ComputerDesktopIcon,
+  MoonIcon,
+  SunIcon,
+} from "@heroicons/react/24/outline";
+import clsx from "clsx";
 
 // Local Imports
-import { Button } from '@/components/ui';
-import { useThemeContext } from '@/app/contexts/theme/context';
-import { Fragment } from 'react/jsx-runtime';
+import { Button } from "@/components/ui";
+import { useThemeContext } from "@/app/contexts/theme/context";
+import { Fragment } from "react/jsx-runtime";
 
 // ----------------------------------------------------------------------
 
@@ -24,10 +28,10 @@ export function Footer() {
           {({ checked }) => (
             <Button
               className={clsx(
-                'flex-1 shrink-0 rounded-lg px-3 py-1.5 font-medium whitespace-nowrap',
+                "flex-1 shrink-0 rounded-lg px-3 py-1.5 font-medium whitespace-nowrap",
                 checked
-                  ? 'dark:bg-dark-500 dark:text-dark-100 bg-white shadow-sm'
-                  : 'dark:hover:text-dark-100 dark:focus:text-dark-100 hover:text-gray-800 focus:text-gray-800',
+                  ? "dark:bg-dark-500 dark:text-dark-100 bg-white shadow-sm"
+                  : "dark:hover:text-dark-100 dark:focus:text-dark-100 hover:text-gray-800 focus:text-gray-800",
               )}
               unstyled
             >
@@ -40,10 +44,10 @@ export function Footer() {
             <Button
               unstyled
               className={clsx(
-                'flex-1 shrink-0 rounded-lg px-3 py-1.5 font-medium whitespace-nowrap',
+                "flex-1 shrink-0 rounded-lg px-3 py-1.5 font-medium whitespace-nowrap",
                 checked
-                  ? 'dark:bg-dark-500 dark:text-dark-100 bg-white shadow-sm'
-                  : 'dark:hover:text-dark-100 dark:focus:text-dark-100 hover:text-gray-800 focus:text-gray-800',
+                  ? "dark:bg-dark-500 dark:text-dark-100 bg-white shadow-sm"
+                  : "dark:hover:text-dark-100 dark:focus:text-dark-100 hover:text-gray-800 focus:text-gray-800",
               )}
             >
               <SunIcon className="size-5" />
@@ -55,10 +59,10 @@ export function Footer() {
             <Button
               unstyled
               className={clsx(
-                'flex-1 shrink-0 rounded-lg px-3 py-1.5 font-medium whitespace-nowrap',
+                "flex-1 shrink-0 rounded-lg px-3 py-1.5 font-medium whitespace-nowrap",
                 checked
-                  ? 'dark:bg-dark-500 dark:text-dark-100 bg-white shadow-sm'
-                  : 'dark:hover:text-dark-100 dark:focus:text-dark-100 hover:text-gray-800 focus:text-gray-800',
+                  ? "dark:bg-dark-500 dark:text-dark-100 bg-white shadow-sm"
+                  : "dark:hover:text-dark-100 dark:focus:text-dark-100 hover:text-gray-800 focus:text-gray-800",
               )}
             >
               <MoonIcon className="size-5" />

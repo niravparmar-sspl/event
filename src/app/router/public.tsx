@@ -1,4 +1,4 @@
-import { RouteObject } from 'react-router';
+import { RouteObject } from "react-router";
 
 /**
  * Public routes configuration
@@ -6,7 +6,7 @@ import { RouteObject } from 'react-router';
  * Includes error pages, authentication pages, and other public content
  */
 const publicRoutes: RouteObject = {
-  id: 'public',
+  id: "public",
   children: [],
 };
 

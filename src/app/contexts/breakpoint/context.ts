@@ -1,4 +1,4 @@
-import { createSafeContext } from '@/utils/createSafeContext';
+import { createSafeContext } from "@/utils/createSafeContext";
 
 export interface BreakpointsContextType {
   name: string;
@@ -20,10 +20,10 @@ export interface BreakpointsContextType {
   MD: number;
   LG: number;
   XL: number;
-  '2XL': number;
+  "2XL": number;
 }
 
 export const [BreakpointsContext, useBreakpointsContext] =
   createSafeContext<BreakpointsContextType>(
-    'useBreakpointsContext must be used within BreakpointsContext',
+    "useBreakpointsContext must be used within BreakpointsContext",
   );

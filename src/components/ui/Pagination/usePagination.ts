@@ -1,13 +1,13 @@
 // Import Dependencies
-import { useMemo } from 'react';
+import { useMemo } from "react";
 
 // Local Imports
-import { useUncontrolled } from '@/hooks';
-import { range } from '@/utils/range';
+import { useUncontrolled } from "@/hooks";
+import { range } from "@/utils/range";
 
 // ----------------------------------------------------------------------
 
-export const DOTS = 'dots';
+export const DOTS = "dots";
 
 export interface UsePaginationParams {
   total: number;
@@ -66,19 +66,30 @@ export function usePagination({
     }
 
     const leftSiblingIndex = Math.max(activePage - siblings, boundaries);
-    const rightSiblingIndex = Math.min(activePage + siblings, _total - boundaries);
+    const rightSiblingIndex = Math.min(
+      activePage + siblings,
+      _total - boundaries,
+    );
 
     const shouldShowLeftDots = leftSiblingIndex > boundaries + 2;
     const shouldShowRightDots = rightSiblingIndex < _total - (boundaries + 1);
 
     if (!shouldShowLeftDots && shouldShowRightDots) {
       const leftItemCount = siblings * 2 + boundaries + 2;
-      return [...range(1, leftItemCount), DOTS, ...range(_total - (boundaries - 1), _total)];
+      return [
+        ...range(1, leftItemCount),
+        DOTS,
+        ...range(_total - (boundaries - 1), _total),
+      ];
     }
 
     if (shouldShowLeftDots && !shouldShowRightDots) {
       const rightItemCount = boundaries + 1 + 2 * siblings;
-      return [...range(1, boundaries), DOTS, ...range(_total - rightItemCount, _total)];
+      return [
+        ...range(1, boundaries),
+        DOTS,
+        ...range(_total - rightItemCount, _total),
+      ];
     }
 
     return [

@@ -1,5 +1,5 @@
-import { Dir, LocaleCode } from '@/i18n/langs';
-import { createSafeContext } from '@/utils/createSafeContext';
+import { Dir, LocaleCode } from "@/i18n/langs";
+import { createSafeContext } from "@/utils/createSafeContext";
 
 interface LocaleContextType {
   locale: LocaleCode;
@@ -9,6 +9,7 @@ interface LocaleContextType {
   isRtl: boolean;
 }
 
-export const [LocaleContext, useLocaleContext] = createSafeContext<LocaleContextType>(
-  'useLocaleContext must be used within LocaleProvider',
-);
+export const [LocaleContext, useLocaleContext] =
+  createSafeContext<LocaleContextType>(
+    "useLocaleContext must be used within LocaleProvider",
+  );

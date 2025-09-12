@@ -1,16 +1,21 @@
 // Import Dependencies
-import { Combobox, ComboboxInput, ComboboxOption, ComboboxOptions } from '@headlessui/react';
-import { MagnifyingGlassIcon } from '@heroicons/react/24/outline';
-import clsx from 'clsx';
-import { useEffect, useRef, ComponentType } from 'react';
-import { Column } from '@tanstack/react-table';
+import {
+  Combobox,
+  ComboboxInput,
+  ComboboxOption,
+  ComboboxOptions,
+} from "@headlessui/react";
+import { MagnifyingGlassIcon } from "@heroicons/react/24/outline";
+import clsx from "clsx";
+import { useEffect, useRef, ComponentType } from "react";
+import { Column } from "@tanstack/react-table";
 
 // Local Imports
-import { Badge, Button, Input, Radio } from '@/components/ui';
-import { useBreakpointsContext } from '@/app/contexts/breakpoint/context';
-import { useFuse } from '@/hooks';
-import { ResponsiveFilter } from './ResponsiveFilter';
-import { compareArrays } from '@/utils/compareArrays';
+import { Badge, Button, Input, Radio } from "@/components/ui";
+import { useBreakpointsContext } from "@/app/contexts/breakpoint/context";
+import { useFuse } from "@/hooks";
+import { ResponsiveFilter } from "./ResponsiveFilter";
+import { compareArrays } from "@/utils/compareArrays";
 
 // ----------------------------------------------------------------------
 
@@ -29,7 +34,12 @@ interface RadioFilterProps extends ContentProps {
   Icon?: ComponentType<{ className?: string }>;
 }
 
-export function RadioFilter({ column, options, title, Icon }: RadioFilterProps) {
+export function RadioFilter({
+  column,
+  options,
+  title,
+  Icon,
+}: RadioFilterProps) {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => () => column?.setFilterValue(undefined), []);
 
@@ -68,7 +78,7 @@ function Content({ column, title, options }: ContentProps) {
     query,
     setQuery,
   } = useFuse(options, {
-    keys: ['label'],
+    keys: ["label"],
     threshold: 0.2,
     matchAllOnEmptyQuery: true,
   });
@@ -84,7 +94,9 @@ function Content({ column, title, options }: ContentProps) {
 
   return (
     <Combobox
-      value={options.find((item: OptionType) => item.value === selectedValue) || null}
+      value={
+        options.find((item: OptionType) => item.value === selectedValue) || null
+      }
       onChange={(item: OptionType | null) => {
         if (item) column.setFilterValue(item?.value);
       }}
@@ -97,13 +109,18 @@ function Content({ column, title, options }: ContentProps) {
             ref={inputRef}
             autoComplete="new"
             placeholder={title}
-            onChange={(event: React.ChangeEvent<HTMLInputElement>) => setQuery(event.target.value)}
+            onChange={(event: React.ChangeEvent<HTMLInputElement>) =>
+              setQuery(event.target.value)
+            }
             prefix={<MagnifyingGlassIcon className="size-4" />}
           />
         </div>
 
-        <ComboboxOptions static className="max-h-72 w-full overflow-y-auto py-1 outline-hidden">
-          {filteredItems.length === 0 && query !== '' ? (
+        <ComboboxOptions
+          static
+          className="max-h-72 w-full overflow-y-auto py-1 outline-hidden"
+        >
+          {filteredItems.length === 0 && query !== "" ? (
             <div className="dark:text-dark-100 relative cursor-default px-2.5 py-2 text-gray-800 select-none">
               Nothing found for {query}
             </div>
@@ -113,8 +130,8 @@ function Content({ column, title, options }: ContentProps) {
                 key={refIndex}
                 className={({ focus }) =>
                   clsx(
-                    'dark:text-dark-100 relative cursor-pointer px-2.5 py-2 text-gray-800 outline-hidden transition-colors select-none',
-                    focus && 'dark:bg-dark-600 bg-gray-100',
+                    "dark:text-dark-100 relative cursor-pointer px-2.5 py-2 text-gray-800 outline-hidden transition-colors select-none",
+                    focus && "dark:bg-dark-600 bg-gray-100",
                   )
                 }
                 value={item}
@@ -132,7 +149,10 @@ function Content({ column, title, options }: ContentProps) {
           )}
         </ComboboxOptions>
         {selectedValue?.length > 0 && (
-          <Button onClick={() => column?.setFilterValue(undefined)} className="w-full rounded-none">
+          <Button
+            onClick={() => column?.setFilterValue(undefined)}
+            className="w-full rounded-none"
+          >
             Clear Filter
           </Button>
         )}

@@ -1,17 +1,18 @@
 export const locales = {
   en: {
-    label: 'English',
-    dayjs: () => import('dayjs/locale/en'),
+    label: "English",
+    dayjs: () => import("dayjs/locale/en"),
     flatpickr: null,
-    i18n: () => import('./locales/en/translations.json'),
-    flag: 'united-kingdom',
+    i18n: () => import("./locales/en/translations.json"),
+    flag: "united-kingdom",
   },
   ar: {
-    label: 'Arabic',
-    dayjs: () => import('dayjs/locale/ar'),
-    flatpickr: () => import('flatpickr/dist/l10n/ar').then((module) => module.Arabic),
-    i18n: () => import('./locales/ar/translations.json'),
-    flag: 'saudi',
+    label: "Arabic",
+    dayjs: () => import("dayjs/locale/ar"),
+    flatpickr: () =>
+      import("flatpickr/dist/l10n/ar").then((module) => module.Arabic),
+    i18n: () => import("./locales/ar/translations.json"),
+    flag: "saudi",
   },
 };
 
@@ -19,4 +20,4 @@ export const supportedLanguages = Object.keys(locales);
 
 export type LocaleCode = keyof typeof locales;
 
-export type Dir = 'ltr' | 'rtl';
+export type Dir = "ltr" | "rtl";

@@ -1,2 +1,2 @@
-export * from './Avatar';
-export * from './AvatarDot';
+export * from "./Avatar";
+export * from "./AvatarDot";

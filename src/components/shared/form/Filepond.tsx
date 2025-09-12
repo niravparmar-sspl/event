@@ -1,13 +1,21 @@
 // Import Dependencies
-import { FilePond as BaseFilePond, registerPlugin, FilePondProps } from 'react-filepond';
-import FilePondPluginImagePreview from 'filepond-plugin-image-preview';
-import { forwardRef } from 'react';
-import clsx from 'clsx';
+import {
+  FilePond as BaseFilePond,
+  registerPlugin,
+  FilePondProps,
+} from "react-filepond";
+import FilePondPluginImagePreview from "filepond-plugin-image-preview";
+import { forwardRef } from "react";
+import clsx from "clsx";
 
-import filepondCSS from 'filepond/dist/filepond.min.css?inline';
-import filepondImagePreviewCSS from 'filepond-plugin-image-preview/dist/filepond-plugin-image-preview.css?inline';
+import filepondCSS from "filepond/dist/filepond.min.css?inline";
+import filepondImagePreviewCSS from "filepond-plugin-image-preview/dist/filepond-plugin-image-preview.css?inline";
 
-import { injectStyles, insertStylesToHead, makeStyleTag } from '@/utils/dom/injectStylesToHead';
+import {
+  injectStyles,
+  insertStylesToHead,
+  makeStyleTag,
+} from "@/utils/dom/injectStylesToHead";
 
 // ----------------------------------------------------------------------
 
@@ -35,17 +43,28 @@ interface FilePondPropsExtended extends FilePondProps {
 }
 
 const FilePond = forwardRef<BaseFilePond, FilePondPropsExtended>(
-  ({ className, classNames, bordered = true, filled = false, grid = 1, style, ...rest }, ref) => {
+  (
+    {
+      className,
+      classNames,
+      bordered = true,
+      filled = false,
+      grid = 1,
+      style,
+      ...rest
+    },
+    ref,
+  ) => {
     return (
       <div
         className={clsx(
           className,
           classNames?.root,
-          bordered && 'fp-bordered',
-          filled && 'fp-filled',
-          grid && grid > 1 && 'fp-grid',
+          bordered && "fp-bordered",
+          filled && "fp-filled",
+          grid && grid > 1 && "fp-grid",
         )}
-        style={{ '--fp-grid': grid, ...style } as React.CSSProperties}
+        style={{ "--fp-grid": grid, ...style } as React.CSSProperties}
       >
         <BaseFilePond className={classNames?.filepond} ref={ref} {...rest} />
       </div>
@@ -53,6 +72,6 @@ const FilePond = forwardRef<BaseFilePond, FilePondPropsExtended>(
   },
 );
 
-FilePond.displayName = 'FilePond';
+FilePond.displayName = "FilePond";
 
 export { FilePond };

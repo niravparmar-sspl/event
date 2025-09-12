@@ -1,13 +1,25 @@
 // Import Dependencies
-import { useMergedRef } from '@/hooks';
-import { useRef, InputHTMLAttributes, ReactNode, ChangeEvent, forwardRef } from 'react';
+import { useMergedRef } from "@/hooks";
+import {
+  useRef,
+  InputHTMLAttributes,
+  ReactNode,
+  ChangeEvent,
+  forwardRef,
+} from "react";
 
 interface UploadProps
-  extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'hidden' | 'onChange' | 'children'> {
+  extends Omit<
+    InputHTMLAttributes<HTMLInputElement>,
+    "type" | "hidden" | "onChange" | "children"
+  > {
   onChange?: (file: File[]) => void;
   children: (props: any) => ReactNode;
   disabled?: boolean;
-  inputProps?: Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'hidden' | 'ref'>;
+  inputProps?: Omit<
+    InputHTMLAttributes<HTMLInputElement>,
+    "type" | "hidden" | "ref"
+  >;
 }
 
 // ----------------------------------------------------------------------
@@ -62,6 +74,6 @@ const Upload = forwardRef<HTMLInputElement, UploadProps>((props, ref) => {
   );
 });
 
-Upload.displayName = 'Upload';
+Upload.displayName = "Upload";
 
 export { Upload };

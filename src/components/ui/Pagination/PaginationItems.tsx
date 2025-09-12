@@ -1,7 +1,7 @@
 // Local Imports
-import { usePaginationContext } from './Pagination.context';
-import { PaginationControl } from './PaginationControl';
-import { PaginationDots } from './PaginationDots';
+import { usePaginationContext } from "./Pagination.context";
+import { PaginationControl } from "./PaginationControl";
+import { PaginationDots } from "./PaginationDots";
 
 // ----------------------------------------------------------------------
 
@@ -9,12 +9,12 @@ export function PaginationItems() {
   const ctx = usePaginationContext();
 
   const items = ctx.range.map((page, index) => {
-    if (typeof page === 'number') {
+    if (typeof page === "number") {
       return (
         <PaginationControl
           key={index}
           active={page === ctx.active}
-          aria-current={page === ctx.active ? 'page' : undefined}
+          aria-current={page === ctx.active ? "page" : undefined}
           onClick={() => ctx.onChange(page)}
           disabled={ctx.disabled}
           {...ctx.getItemProps?.(page)}
@@ -30,4 +30,4 @@ export function PaginationItems() {
   return <>{items}</>;
 }
 
-PaginationItems.displayName = 'PaginationItems';
+PaginationItems.displayName = "PaginationItems";

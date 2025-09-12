@@ -1,19 +1,19 @@
-import { InputHTMLAttributes, ReactNode, Ref } from 'react';
-import type { Instance } from 'flatpickr/dist/types/instance';
-import type { DateOption } from 'flatpickr/dist/types/options';
+import { InputHTMLAttributes, ReactNode, Ref } from "react";
+import type { Instance } from "flatpickr/dist/types/instance";
+import type { DateOption } from "flatpickr/dist/types/options";
 
 export const hooks = [
-  'onChange',
-  'onOpen',
-  'onClose',
-  'onMonthChange',
-  'onYearChange',
-  'onReady',
-  'onValueUpdate',
-  'onDayCreate',
+  "onChange",
+  "onOpen",
+  "onClose",
+  "onMonthChange",
+  "onYearChange",
+  "onReady",
+  "onValueUpdate",
+  "onDayCreate",
 ] as const;
 
-export const callbacks = ['onCreate', 'onDestroy'] as const;
+export const callbacks = ["onCreate", "onDestroy"] as const;
 
 export type HookName = (typeof hooks)[number];
 
@@ -25,8 +25,11 @@ export type FlatpickrHookCallback = (
 ) => void;
 
 export interface FlatpickrProps
-  extends Omit<InputHTMLAttributes<HTMLInputElement>, 'value' | 'onChange' | 'defaultValue'> {
-  defaultValue?: DateOption | DateOption[] | '';
+  extends Omit<
+    InputHTMLAttributes<HTMLInputElement>,
+    "value" | "onChange" | "defaultValue"
+  > {
+  defaultValue?: DateOption | DateOption[] | "";
   options?: Record<string, any>;
   onChange?: FlatpickrHookCallback | FlatpickrHookCallback[];
   onOpen?: FlatpickrHookCallback | FlatpickrHookCallback[];
@@ -38,7 +41,7 @@ export interface FlatpickrProps
   onDayCreate?: FlatpickrHookCallback | FlatpickrHookCallback[];
   onCreate?: (instance: Instance) => void;
   onDestroy?: (instance: Instance) => void;
-  value?: DateOption | DateOption[] | '';
+  value?: DateOption | DateOption[] | "";
   children?: ReactNode;
   className?: string;
   render?: (props: any, nodeRef: Ref<HTMLElement>) => ReactNode;

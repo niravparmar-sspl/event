@@ -1,16 +1,21 @@
 // Import Dependencies
-import { useEffect, useReducer, ReactNode } from 'react';
+import { useEffect, useReducer, ReactNode } from "react";
 
 // Local Imports
-import axios from '@/utils/axios';
-import { isTokenValid, setSession } from '@/utils/jwt';
-import { AuthProvider as AuthContext, AuthContextType } from './context';
-import { User } from '@/@types/user';
+import axios from "@/utils/axios";
+import { isTokenValid, setSession } from "@/utils/jwt";
+import { AuthProvider as AuthContext, AuthContextType } from "./context";
+import { User } from "@/@types/user";
 
 // ----------------------------------------------------------------------
 
 interface AuthAction {
-  type: 'INITIALIZE' | 'LOGIN_REQUEST' | 'LOGIN_SUCCESS' | 'LOGIN_ERROR' | 'LOGOUT';
+  type:
+    | "INITIALIZE"
+    | "LOGIN_REQUEST"
+    | "LOGIN_SUCCESS"
+    | "LOGIN_ERROR"
+    | "LOGOUT";
   payload?: Partial<AuthContextType>;
 }
 
@@ -27,7 +32,7 @@ const initialState: AuthContextType = {
 
 // Reducer handlers
 const reducerHandlers: Record<
-  AuthAction['type'],
+  AuthAction["type"],
   (state: AuthContextType, action: AuthAction) => AuthContextType
 > = {
   INITIALIZE: (state, action) => ({
@@ -51,7 +56,7 @@ const reducerHandlers: Record<
 
   LOGIN_ERROR: (state, action) => ({
     ...state,
-    errorMessage: action.payload?.errorMessage ?? 'An error occurred',
+    errorMessage: action.payload?.errorMessage ?? "An error occurred",
     isLoading: false,
   }),
 
@@ -63,7 +68,10 @@ const reducerHandlers: Record<
 };
 
 // Reducer function
-const reducer = (state: AuthContextType, action: AuthAction): AuthContextType => {
+const reducer = (
+  state: AuthContextType,
+  action: AuthAction,
+): AuthContextType => {
   const handler = reducerHandlers[action.type];
   return handler ? handler(state, action) : state;
 };
@@ -74,16 +82,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const init = async () => {
       try {
-        const authToken = window.localStorage.getItem('authToken');
+        const authToken = window.localStorage.getItem("authToken");
 
         if (authToken && isTokenValid(authToken)) {
           setSession(authToken);
 
-          const response = await axios.get<{ user: User }>('/user/profile');
+          const response = await axios.get<{ user: User }>("/user/profile");
           const { user } = response.data;
 
           dispatch({
-            type: 'INITIALIZE',
+            type: "INITIALIZE",
             payload: {
               isAuthenticated: true,
               user,
@@ -91,7 +99,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           });
         } else {
           dispatch({
-            type: 'INITIALIZE',
+            type: "INITIALIZE",
             payload: {
               isAuthenticated: false,
               user: null,
@@ -101,7 +109,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       } catch (err) {
         console.error(err);
         dispatch({
-          type: 'INITIALIZE',
+          type: "INITIALIZE",
           payload: {
             isAuthenticated: false,
             user: null,
@@ -114,27 +122,34 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const login = async (credentials: { username: string; password: string }) => {
-    dispatch({ type: 'LOGIN_REQUEST' });
+    dispatch({ type: "LOGIN_REQUEST" });
 
     try {
-      const response = await axios.post<{ authToken: string; user: User }>('/login', credentials);
+      const response = await axios.post<{ authToken: string; user: User }>(
+        "/login",
+        credentials,
+      );
       const { authToken, user } = response.data;
 
-      if (typeof authToken !== 'string' || typeof user !== 'object' || user === null) {
-        throw new Error('Response is not valid');
+      if (
+        typeof authToken !== "string" ||
+        typeof user !== "object" ||
+        user === null
+      ) {
+        throw new Error("Response is not valid");
       }
 
       setSession(authToken);
 
       dispatch({
-        type: 'LOGIN_SUCCESS',
+        type: "LOGIN_SUCCESS",
         payload: { user },
       });
     } catch (err) {
       dispatch({
-        type: 'LOGIN_ERROR',
+        type: "LOGIN_ERROR",
         payload: {
-          errorMessage: err instanceof Error ? err.message : 'Login failed',
+          errorMessage: err instanceof Error ? err.message : "Login failed",
         },
       });
     }
@@ -142,7 +157,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const logout = async () => {
     setSession(null);
-    dispatch({ type: 'LOGOUT' });
+    dispatch({ type: "LOGOUT" });
   };
 
   if (!children) {

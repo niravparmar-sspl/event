@@ -1,4 +1,4 @@
-import { createSafeContext } from '@/utils/createSafeContext';
+import { createSafeContext } from "@/utils/createSafeContext";
 
 type AccordionContextType = {
   isItemActive: (value: string) => boolean;
@@ -7,9 +7,9 @@ type AccordionContextType = {
   panelId: string;
   transitionDuration?: number;
   loop?: boolean;
-};
+}
 
 export const [AccordionContextProvider, useAccordionContext] =
   createSafeContext<AccordionContextType>(
-    'useAccordionContext must be used within AccordionProvider',
+    "useAccordionContext must be used within AccordionProvider",
   );

@@ -3,7 +3,7 @@ html {
   @apply h-full [--surface-1:var(--color-dark-450)] [--surface-2:var(--color-dark-500)] [--surface-3:var(--color-dark-600)] [-webkit-tap-highlight-color:transparent] [text-rendering:optimizeLegibility];
 }
 
-html[data-card-skin='bordered'] {
+html[data-card-skin="bordered"] {
   @apply [--surface-1:var(--color-dark-500)] [--surface-2:var(--color-dark-600)] [--surface-3:var(--color-dark-700)];
 }
 
@@ -15,11 +15,11 @@ body {
   @apply h-full bg-gray-50 font-sans text-sm leading-5 text-gray-700 antialiased [text-rendering:optimizeLegibility] dark:bg-dark-900 dark:text-dark-200 dark:[color-scheme:dark];
 }
 
-[data-card-skin='bordered'] body {
+[data-card-skin="bordered"] body {
   @apply bg-white dark:bg-dark-900;
 }
 
-.dark[data-card-skin='bordered'] body {
+.dark[data-card-skin="bordered"] body {
   @apply bg-dark-900;
 }
 
@@ -71,8 +71,8 @@ body.is-monochrome::before {
 }
 
 *::-webkit-scrollbar {
-  width: 4px;
-  height: 4px;
+    width: 4px;
+    height: 4px;
 }
 *::-webkit-scrollbar-thumb {
   background: rgb(203 213 225 / 0.5);
@@ -148,6 +148,6 @@ input.hide-number-arrow::-webkit-inner-spin-button {
 }
 
 /* Firefox Hide input number arrow*/
-input[type='number'].hide-number-arrow {
+input[type="number"].hide-number-arrow {
   -moz-appearance: textfield;
 }

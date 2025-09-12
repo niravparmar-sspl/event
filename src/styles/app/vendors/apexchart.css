@@ -26,7 +26,7 @@
 }
 
 .dark .apexcharts-xaxistooltip:before,
-.dark .apexcharts-yaxistooltip:before {
+.dark .apexcharts-yaxistooltip:before  {
   @apply border-dark-600! bg-dark-900! text-dark-100!;
 }
 
@@ -93,7 +93,7 @@
   stroke: none;
 }
 
-.apexcharts-canvas line[stroke='transparent'] {
+.apexcharts-canvas line[stroke="transparent"] {
   @apply hidden;
 }
 

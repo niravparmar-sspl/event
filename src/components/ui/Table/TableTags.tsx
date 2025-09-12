@@ -1,7 +1,7 @@
 // Import Dependencies
-import { ElementType, ReactNode } from 'react';
-import clsx from 'clsx';
-import { PolymorphicComponentProps } from '@/@types/polymorphic';
+import { ElementType, ReactNode } from "react";
+import clsx from "clsx";
+import { PolymorphicComponentProps } from "@/@types/polymorphic";
 
 // ----------------------------------------------------------------------
 
@@ -17,7 +17,7 @@ type TableTagProps<T extends ElementType> = PolymorphicComponentProps<T, TableTa
 type TableTagFactoryProps = {
   className: string;
   component: ElementType;
-};
+}
 
 function createTableTagComponent({
   className: defaultClassName,
@@ -32,44 +32,48 @@ function createTableTagComponent({
     const Component = component || defaultComponent;
 
     return (
-      <Component className={clsx(defaultClassName, className)} {...rest}>
+      <Component
+        className={clsx(defaultClassName, className)}
+        {...rest}
+      >
         {children}
       </Component>
     );
   }
 
-  TableComponent.displayName =
-    typeof defaultComponent === 'string' ? defaultComponent : 'TableComponent';
+  TableComponent.displayName = typeof defaultComponent === 'string'
+    ? defaultComponent
+    : 'TableComponent';
 
   return TableComponent;
 }
 
 export const TBody = createTableTagComponent({
-  className: 'table-tbody group/tbody',
-  component: 'tbody',
+  className: "table-tbody group/tbody",
+  component: "tbody",
 });
 
 export const THead = createTableTagComponent({
-  className: 'table-thead group/thead',
-  component: 'thead',
+  className: "table-thead group/thead",
+  component: "thead",
 });
 
 export const TFoot = createTableTagComponent({
-  className: 'table-tfoot group/tfoot',
-  component: 'tfoot',
+  className: "table-tfoot group/tfoot",
+  component: "tfoot",
 });
 
 export const Tr = createTableTagComponent({
-  className: 'table-tr group/tr',
-  component: 'tr',
+  className: "table-tr group/tr",
+  component: "tr",
 });
 
 export const Th = createTableTagComponent({
-  className: 'table-th group/th',
-  component: 'th',
+  className: "table-th group/th",
+  component: "th",
 });
 
 export const Td = createTableTagComponent({
-  className: 'table-td group/td',
-  component: 'td',
-});
+  className: "table-td group/td",
+  component: "td",
+}); 

@@ -1,6 +1,11 @@
 // Import Dependencies
-import { Dialog, DialogPanel, Transition, TransitionChild } from '@headlessui/react';
-import { Fragment, useEffect, useRef } from 'react';
+import {
+  Dialog,
+  DialogPanel,
+  Transition,
+  TransitionChild,
+} from "@headlessui/react";
+import { Fragment, useEffect, useRef } from "react";
 import {
   MagnifyingGlassIcon,
   ChevronRightIcon,
@@ -10,20 +15,20 @@ import {
   ViewColumnsIcon,
   ShoppingBagIcon,
   RocketLaunchIcon,
-} from '@heroicons/react/24/outline';
-import { Link } from 'react-router';
-import { useHotkeys } from 'react-hotkeys-hook';
+} from "@heroicons/react/24/outline";
+import { Link } from "react-router";
+import { useHotkeys } from "react-hotkeys-hook";
 
 // Local Imports
-import { Avatar, Button, Input } from '@/components/ui';
-import { useDisclosure, useFuse } from '@/hooks';
-import { useThemeContext } from '@/app/contexts/theme/context';
-import { createScopedKeydownHandler } from '@/utils/dom/createScopedKeydownHandler';
-import { navigation } from '@/app/navigation';
-import { Highlight } from '@/components/shared/Highlight';
-import { settings } from '@/app/navigation/segments/settings';
-import { ColorType } from '@/constants/app';
-import { NavigationTree } from '@/@types/navigation';
+import { Avatar, Button, Input } from "@/components/ui";
+import { useDisclosure, useFuse } from "@/hooks";
+import { useThemeContext } from "@/app/contexts/theme/context";
+import { createScopedKeydownHandler } from "@/utils/dom/createScopedKeydownHandler";
+import { navigation } from "@/app/navigation";
+import { Highlight } from "@/components/shared/Highlight";
+import { settings } from "@/app/navigation/segments/settings";
+import { ColorType } from "@/constants/app";
+import { NavigationTree } from "@/@types/navigation";
 
 // ----------------------------------------------------------------------
 
@@ -57,53 +62,53 @@ interface SearchDialogProps {
 
 const popular: PopularSearchItem[] = [
   {
-    id: '0',
+    id: "0",
     Icon: RocketLaunchIcon,
-    title: 'Documentation',
-    color: 'primary',
-    to: '/docs/getting-started',
+    title: "Documentation",
+    color: "primary",
+    to: "/docs/getting-started",
   },
   {
-    id: '1',
+    id: "1",
     Icon: ViewColumnsIcon,
-    title: 'Kanban',
-    color: 'success',
-    to: '/apps/kanban',
+    title: "Kanban",
+    color: "success",
+    to: "/apps/kanban",
   },
   {
-    id: '2',
+    id: "2",
     Icon: CurrencyDollarIcon,
-    title: 'Analytics',
-    color: 'warning',
-    to: '/dashboards/crm-analytics',
+    title: "Analytics",
+    color: "warning",
+    to: "/dashboards/crm-analytics",
   },
   {
-    id: '3',
+    id: "3",
     Icon: ChatBubbleBottomCenterIcon,
-    title: 'Chat',
-    color: 'info',
-    to: '/apps/chat',
+    title: "Chat",
+    color: "info",
+    to: "/apps/chat",
   },
   {
-    id: '4',
+    id: "4",
     Icon: CloudIcon,
-    title: 'File Manager',
-    color: 'error',
-    to: '/apps/filemanager',
+    title: "File Manager",
+    color: "error",
+    to: "/apps/filemanager",
   },
   {
-    id: '5',
+    id: "5",
     Icon: ShoppingBagIcon,
-    title: 'Orders',
-    color: 'info',
-    to: '/dashboards/orders',
+    title: "Orders",
+    color: "info",
+    to: "/dashboards/orders",
   },
   {
-    id: '6',
+    id: "6",
     Icon: CurrencyDollarIcon,
-    title: 'Sales',
-    color: 'success',
-    to: '/dashboards/sales',
+    title: "Sales",
+    color: "success",
+    to: "/dashboards/sales",
   },
 ];
 
@@ -112,7 +117,7 @@ const data = flattenNav([...navigation, settings]);
 export function Search({ renderButton }: SearchProps) {
   const [isOpen, { open, close }] = useDisclosure(false);
 
-  useHotkeys('/', () => open(), {
+  useHotkeys("/", () => open(), {
     ignoreModifiers: true,
     preventDefault: true,
   });
@@ -163,13 +168,15 @@ export function SearchDialog({ close }: SearchDialogProps) {
     `search-input-${Math.random().toString(36).substring(2, 11)}`,
   ).current;
   const { result, query, setQuery } = useFuse(data, {
-    keys: ['title'],
+    keys: ["title"],
     threshold: 0.2,
     matchAllOnEmptyQuery: false,
   });
 
   useEffect(() => {
-    const inputElement = document.getElementById(searchInputId) as HTMLInputElement;
+    const inputElement = document.getElementById(
+      searchInputId,
+    ) as HTMLInputElement;
     if (inputElement) {
       inputElement.focus();
     }
@@ -184,20 +191,22 @@ export function SearchDialog({ close }: SearchDialogProps) {
             placeholder="Search here..."
             value={query}
             data-search-item
-            onChange={(event: React.ChangeEvent<HTMLInputElement>) => setQuery(event.target.value)}
-            classNames={{ root: 'flex-1', input: 'border-none' }}
+            onChange={(event: React.ChangeEvent<HTMLInputElement>) =>
+              setQuery(event.target.value)
+            }
+            classNames={{ root: "flex-1", input: "border-none" }}
             prefix={<MagnifyingGlassIcon className="size-5" />}
             onKeyDown={createScopedKeydownHandler({
-              siblingSelector: '[data-search-item]',
-              parentSelector: '[data-search-wrapper]',
+              siblingSelector: "[data-search-item]",
+              parentSelector: "[data-search-wrapper]",
               activateOnFocus: false,
               loop: true,
-              orientation: 'vertical',
+              orientation: "vertical",
             })}
           />
           <Button
             onClick={close}
-            variant={isDark ? 'filled' : 'outlined'}
+            variant={isDark ? "filled" : "outlined"}
             className="px-3 py-1.5 text-xs"
           >
             ESC
@@ -205,13 +214,24 @@ export function SearchDialog({ close }: SearchDialogProps) {
         </div>
       </div>
 
-      {result.length === 0 && query === '' && (
+      {result.length === 0 && query === "" && (
         <div className="mt-4">
-          <h3 className="dark:text-dark-50 px-4 text-gray-800 sm:px-5">Popular search</h3>
+          <h3 className="dark:text-dark-50 px-4 text-gray-800 sm:px-5">
+            Popular search
+          </h3>
           <div className="mt-3 flex flex-wrap gap-3.5 px-4">
             {popular.map(({ id, to, Icon, title, color }) => (
-              <Link key={id} to={to} onClick={close} className="w-14 shrink-0 text-center">
-                <Avatar size={12} initialColor={color} classNames={{ display: 'rounded-2xl' }}>
+              <Link
+                key={id}
+                to={to}
+                onClick={close}
+                className="w-14 shrink-0 text-center"
+              >
+                <Avatar
+                  size={12}
+                  initialColor={color}
+                  classNames={{ display: "rounded-2xl" }}
+                >
                   <Icon className="size-5 stroke-2" />
                 </Avatar>
 
@@ -224,34 +244,38 @@ export function SearchDialog({ close }: SearchDialogProps) {
         </div>
       )}
 
-      {result.length === 0 && query !== '' && (
+      {result.length === 0 && query !== "" && (
         <div className="flex flex-col overflow-y-auto py-4">
-          <h3 className="dark:text-dark-50 px-4 text-gray-800 sm:px-5">No Result Found</h3>
+          <h3 className="dark:text-dark-50 px-4 text-gray-800 sm:px-5">
+            No Result Found
+          </h3>
         </div>
       )}
 
       {result.length > 0 && (
         <div className="flex flex-col overflow-y-auto py-4">
-          <h3 className="dark:text-dark-50 px-4 text-gray-800 sm:px-5">Search Result</h3>
+          <h3 className="dark:text-dark-50 px-4 text-gray-800 sm:px-5">
+            Search Result
+          </h3>
           <div className="space-y-3 px-4 pt-3">
             {result.map(({ item, refIndex }: SearchResult) => (
               <Link
                 key={refIndex}
                 onKeyDown={createScopedKeydownHandler({
-                  siblingSelector: '[data-search-item]',
-                  parentSelector: '[data-search-wrapper]',
+                  siblingSelector: "[data-search-item]",
+                  parentSelector: "[data-search-wrapper]",
                   activateOnFocus: false,
                   loop: true,
-                  orientation: 'vertical',
+                  orientation: "vertical",
                 })}
                 data-search-item
-                to={item.path || '#'}
+                to={item.path || "#"}
                 className="group focus:ring-primary-500/50 dark:bg-dark-600 dark:text-dark-100 flex items-center justify-between space-x-2 rounded-lg bg-gray-100 px-2.5 py-2 tracking-wide text-gray-800 outline-hidden transition-all focus:ring-3 rtl:space-x-reverse"
                 onClick={close}
               >
                 <div className="min-w-0">
                   <span className="truncate">
-                    <Highlight query={query}>{item.title || ''}</Highlight>
+                    <Highlight query={query}>{item.title || ""}</Highlight>
                   </span>
                 </div>
 
@@ -268,7 +292,7 @@ export function SearchDialog({ close }: SearchDialogProps) {
 function flattenNav(items: NavigationTree[]): NavigationTree[] {
   let flatArray: NavigationTree[] = [];
   items.forEach((item) => {
-    if (item.path && item.type !== 'collapse') {
+    if (item.path && item.type !== "collapse") {
       // eslint-disable-next-line @typescript-eslint/no-unused-vars
       const { transKey, ...filteredItem } = item;
       flatArray.push(filteredItem);

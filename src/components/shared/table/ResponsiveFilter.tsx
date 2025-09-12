@@ -8,18 +8,18 @@ import {
   Transition,
   TransitionChild,
   type PopoverPanelProps,
-} from '@headlessui/react';
-import { useBreakpointsContext } from '@/app/contexts/breakpoint/context';
-import clsx from 'clsx';
-import { ReactNode } from 'react';
+} from "@headlessui/react";
+import { useBreakpointsContext } from "@/app/contexts/breakpoint/context";
+import clsx from "clsx";
+import { ReactNode } from "react";
 
 // Local Imports
-import { Button } from '@/components/ui';
-import { useDisclosure } from '@/hooks';
+import { Button } from "@/components/ui";
+import { useDisclosure } from "@/hooks";
 
 // ----------------------------------------------------------------------
 
-export type AnchorPosition = PopoverPanelProps['anchor'];
+export type AnchorPosition = PopoverPanelProps["anchor"];
 
 interface BaseFilterProps {
   children: ReactNode;
@@ -62,7 +62,11 @@ export const ResponsiveFilter = ({
   );
 };
 
-const MobileView = ({ children, buttonContent, classNames }: MobileViewProps) => {
+const MobileView = ({
+  children,
+  buttonContent,
+  classNames,
+}: MobileViewProps) => {
   const [isOpen, { open, close }] = useDisclosure(false);
 
   return (
@@ -70,17 +74,23 @@ const MobileView = ({ children, buttonContent, classNames }: MobileViewProps) =>
       <Button
         variant="outlined"
         className={clsx(
-          'h-8 gap-2 px-2.5 text-xs whitespace-nowrap',
+          "h-8 gap-2 px-2.5 text-xs whitespace-nowrap",
           isOpen
-            ? 'border-primary-600 ring-primary-500/50 dark:border-primary-500 ring-3'
-            : 'border-dashed',
+            ? "border-primary-600 ring-primary-500/50 dark:border-primary-500 ring-3"
+            : "border-dashed",
           classNames?.button,
         )}
         onClick={open}
       >
         {buttonContent}
       </Button>
-      <Transition appear show={isOpen} as={Dialog} className="relative z-100" onClose={close}>
+      <Transition
+        appear
+        show={isOpen}
+        as={Dialog}
+        className="relative z-100"
+        onClose={close}
+      >
         <TransitionChild
           as="div"
           enter="ease-out duration-300"
@@ -111,7 +121,7 @@ const MobileView = ({ children, buttonContent, classNames }: MobileViewProps) =>
 const DesktopView = ({
   children,
   buttonContent,
-  anchor = { to: 'bottom start', gap: 12 },
+  anchor = { to: "bottom start", gap: 12 },
   classNames,
 }: DesktopViewProps) => {
   return (
@@ -122,10 +132,10 @@ const DesktopView = ({
             as={Button}
             variant="outlined"
             className={clsx(
-              'gap-2 h-8 px-2.5 text-xs whitespace-nowrap',
+              "gap-2 h-8 px-2.5 text-xs whitespace-nowrap",
               open
-                ? 'border-primary-600 ring-primary-500/50 dark:border-primary-500 ring-3'
-                : 'border-dashed',
+                ? "border-primary-600 ring-primary-500/50 dark:border-primary-500 ring-3"
+                : "border-dashed",
               classNames?.button,
             )}
           >

@@ -1,4 +1,4 @@
-import { COLORS, ColorType } from '@/constants/app';
+import { COLORS, ColorType } from "@/constants/app";
 
 export function colorFromText(text: string): ColorType {
   const lastChar = text.charAt(text.length - 1);

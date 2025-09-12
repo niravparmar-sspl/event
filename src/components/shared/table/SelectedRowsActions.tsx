@@ -1,29 +1,41 @@
 // Import Dependencies
-import { Menu, MenuButton, MenuItem, MenuItems, Transition } from '@headlessui/react';
-import { EllipsisHorizontalIcon } from '@heroicons/react/20/solid';
+import {
+  Menu,
+  MenuButton,
+  MenuItem,
+  MenuItems,
+  Transition,
+} from "@headlessui/react";
+import { EllipsisHorizontalIcon } from "@heroicons/react/20/solid";
 import {
   ArrowUpTrayIcon,
   ArrowUturnLeftIcon,
   PrinterIcon,
   TrashIcon,
-} from '@heroicons/react/24/outline';
-import clsx from 'clsx';
-import { Fragment, useState } from 'react';
-import { CiViewTable } from 'react-icons/ci';
-import { Table } from '@tanstack/react-table';
-import invariant from 'tiny-invariant';
+} from "@heroicons/react/24/outline";
+import clsx from "clsx";
+import { Fragment, useState } from "react";
+import { CiViewTable } from "react-icons/ci";
+import { Table } from "@tanstack/react-table";
+import invariant from "tiny-invariant";
 
 // Local Imports
-import { Button, GhostSpinner } from '@/components/ui';
+import { Button, GhostSpinner } from "@/components/ui";
 
 // ----------------------------------------------------------------------
 
-export function SelectedRowsActions({ table, height }: { table: Table<any>; height?: number }) {
+export function SelectedRowsActions({
+  table,
+  height,
+}: {
+  table: Table<any>;
+  height?: number;
+}) {
   const [deleteLoading, setDeleteLoading] = useState(false);
   const selectedRows = table.getSelectedRowModel().rows;
 
   const handleDeleteRows = () => {
-    invariant(table.options.meta?.deleteRows, 'deleteRows is not defined');
+    invariant(table.options.meta?.deleteRows, "deleteRows is not defined");
 
     if (selectedRows.length > 0) {
       setDeleteLoading(true);
@@ -46,7 +58,10 @@ export function SelectedRowsActions({ table, height }: { table: Table<any>; heig
       <div className="flex h-full items-center justify-between rounded-t-lg px-4 sm:px-5">
         <p className="font-medium">
           <span>{selectedRows.length} Selected</span>
-          <span className="max-sm:hidden"> from {table.getCoreRowModel().rows.length}</span>
+          <span className="max-sm:hidden">
+            {" "}
+            from {table.getCoreRowModel().rows.length}
+          </span>
         </p>
         <div className="flex space-x-1.5">
           <Button
@@ -57,7 +72,10 @@ export function SelectedRowsActions({ table, height }: { table: Table<any>; heig
           >
             {deleteLoading ? (
               <div className="flex size-4 items-center justify-center">
-                <GhostSpinner className="size-3.5 shrink-0 border-2" variant="soft" />
+                <GhostSpinner
+                  className="size-3.5 shrink-0 border-2"
+                  variant="soft"
+                />
               </div>
             ) : (
               <TrashIcon className="size-4 shrink-0" />
@@ -77,7 +95,7 @@ export function SelectedRowsActions({ table, height }: { table: Table<any>; heig
               className="text-xs-plus w-7 gap-1.5 rounded-full px-3 py-1.5 sm:w-auto sm:rounded-sm"
             >
               <EllipsisHorizontalIcon className="size-4 shrink-0" />
-              <span className="max-sm:hidden"> More</span>{' '}
+              <span className="max-sm:hidden"> More</span>{" "}
             </MenuButton>
             <Transition
               as={Fragment}
@@ -93,8 +111,9 @@ export function SelectedRowsActions({ table, height }: { table: Table<any>; heig
                   {({ focus }) => (
                     <button
                       className={clsx(
-                        'flex h-9 w-full items-center space-x-3 px-3 tracking-wide outline-hidden transition-colors',
-                        focus && 'dark:bg-dark-600 dark:text-dark-100 bg-gray-100 text-gray-800',
+                        "flex h-9 w-full items-center space-x-3 px-3 tracking-wide outline-hidden transition-colors",
+                        focus &&
+                          "dark:bg-dark-600 dark:text-dark-100 bg-gray-100 text-gray-800",
                       )}
                     >
                       <ArrowUpTrayIcon className="size-4.5" />
@@ -106,8 +125,9 @@ export function SelectedRowsActions({ table, height }: { table: Table<any>; heig
                   {({ focus }) => (
                     <button
                       className={clsx(
-                        'flex h-9 w-full items-center space-x-3 px-3 tracking-wide outline-hidden transition-colors',
-                        focus && 'dark:bg-dark-600 dark:text-dark-100 bg-gray-100 text-gray-800',
+                        "flex h-9 w-full items-center space-x-3 px-3 tracking-wide outline-hidden transition-colors",
+                        focus &&
+                          "dark:bg-dark-600 dark:text-dark-100 bg-gray-100 text-gray-800",
                       )}
                     >
                       <ArrowUpTrayIcon className="size-4.5" />
@@ -119,8 +139,9 @@ export function SelectedRowsActions({ table, height }: { table: Table<any>; heig
                   {({ focus }) => (
                     <button
                       className={clsx(
-                        'flex h-9 w-full items-center space-x-3 px-3 tracking-wide outline-hidden transition-colors',
-                        focus && 'dark:bg-dark-600 dark:text-dark-100 bg-gray-100 text-gray-800',
+                        "flex h-9 w-full items-center space-x-3 px-3 tracking-wide outline-hidden transition-colors",
+                        focus &&
+                          "dark:bg-dark-600 dark:text-dark-100 bg-gray-100 text-gray-800",
                       )}
                     >
                       <CiViewTable className="size-4.5" />
@@ -132,8 +153,9 @@ export function SelectedRowsActions({ table, height }: { table: Table<any>; heig
                   {({ focus }) => (
                     <button
                       className={clsx(
-                        'flex h-9 w-full items-center space-x-3 px-3 tracking-wide outline-hidden transition-colors',
-                        focus && 'dark:bg-dark-600 dark:text-dark-100 bg-gray-100 text-gray-800',
+                        "flex h-9 w-full items-center space-x-3 px-3 tracking-wide outline-hidden transition-colors",
+                        focus &&
+                          "dark:bg-dark-600 dark:text-dark-100 bg-gray-100 text-gray-800",
                       )}
                     >
                       <PrinterIcon className="size-4.5" />

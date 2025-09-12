@@ -1,9 +1,9 @@
 // Import Dependencies
-import clsx from 'clsx';
-import { Fragment } from 'react';
+import clsx from "clsx";
+import { Fragment } from "react";
 
 // Local Imports
-import { HighlightChunk, useHighlight } from '@/hooks';
+import { HighlightChunk, useHighlight } from "@/hooks";
 
 // ----------------------------------------------------------------------
 
@@ -32,9 +32,16 @@ interface HighlightProps {
 /**
  * Highlight component that marks occurrences of a query within text
  */
-export function Highlight({ children, query, unstyled = false, highlightClass }: HighlightProps) {
-  if (!(typeof children === 'string' || typeof children === 'number')) {
-    throw new Error('The children prop of Highlight must be a string or number.');
+export function Highlight({
+  children,
+  query,
+  unstyled = false,
+  highlightClass,
+}: HighlightProps) {
+  if (!(typeof children === "string" || typeof children === "number")) {
+    throw new Error(
+      "The children prop of Highlight must be a string or number.",
+    );
   }
 
   const chunks: HighlightChunk[] = useHighlight({
@@ -49,8 +56,9 @@ export function Highlight({ children, query, unstyled = false, highlightClass }:
           <mark
             key={index}
             className={clsx(
-              'whitespace-nowrap',
-              !unstyled && 'inline-block rounded-xs bg-lime-200 dark:bg-lime-300',
+              "whitespace-nowrap",
+              !unstyled &&
+              "inline-block rounded-xs bg-lime-200 dark:bg-lime-300",
               highlightClass,
             )}
           >

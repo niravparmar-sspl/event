@@ -13,12 +13,16 @@ function isElementDisabled<T extends HTMLElement>(element: T): boolean {
     // Use a more accurate type check
     return Boolean((element as unknown as { disabled: boolean }).disabled);
   }
-
+  
   // For other elements, check aria-disabled
   return element.getAttribute('aria-disabled') === 'true';
 }
 
-function getPreviousIndex<T extends HTMLElement>(current: number, elements: T[], loop: boolean) {
+function getPreviousIndex<T extends HTMLElement>(
+  current: number,
+  elements: T[],
+  loop: boolean
+) {
   for (let i = current - 1; i >= 0; i -= 1) {
     if (!isElementDisabled(elements[i])) {
       return i;
@@ -36,7 +40,11 @@ function getPreviousIndex<T extends HTMLElement>(current: number, elements: T[],
   return current;
 }
 
-function getNextIndex<T extends HTMLElement>(current: number, elements: T[], loop: boolean) {
+function getNextIndex<T extends HTMLElement>(
+  current: number,
+  elements: T[],
+  loop: boolean
+) {
   for (let i = current + 1; i < elements.length; i += 1) {
     if (!isElementDisabled(elements[i])) {
       return i;
@@ -55,9 +63,14 @@ function getNextIndex<T extends HTMLElement>(current: number, elements: T[], loo
 }
 
 /** Validates that target element is on the same level as sibling, used to filter out children that have the same sibling selector */
-function onSameLevel<T extends HTMLElement>(target: T, sibling: T, parentSelector: string) {
+function onSameLevel<T extends HTMLElement>(
+  target: T,
+  sibling: T,
+  parentSelector: string
+) {
   return (
-    findElementAncestor(target, parentSelector) === findElementAncestor(sibling, parentSelector)
+    findElementAncestor(target, parentSelector) ===
+    findElementAncestor(sibling, parentSelector)
   );
 }
 
@@ -72,10 +85,10 @@ interface GetElementsSiblingsInput<T extends HTMLElement = HTMLElement> {
   loop?: boolean;
 
   /** Determines which arrow keys will be used */
-  orientation: 'vertical' | 'horizontal';
+  orientation: "vertical" | "horizontal";
 
   /** Text direction */
-  dir?: 'rtl' | 'ltr';
+  dir?: "rtl" | "ltr";
 
   /** Determines whether element should be clicked when focused with keyboard event */
   activateOnFocus?: boolean;
@@ -90,27 +103,28 @@ export function createScopedKeydownHandler<T extends HTMLElement = HTMLElement>(
   onKeyDown,
   loop = true,
   activateOnFocus = false,
-  dir = 'ltr',
+  dir = "ltr",
   orientation,
 }: GetElementsSiblingsInput<T>) {
   return (event: React.KeyboardEvent<T>) => {
     onKeyDown?.(event);
 
     const elements = Array.from(
-      findElementAncestor(event.currentTarget, parentSelector)?.querySelectorAll<T>(
-        siblingSelector,
-      ) || [],
+      findElementAncestor(
+        event.currentTarget,
+        parentSelector
+      )?.querySelectorAll<T>(siblingSelector) || []
     ).filter((node) => onSameLevel(event.currentTarget, node, parentSelector));
 
     const current = elements.findIndex((el) => event.currentTarget === el);
     const _nextIndex = getNextIndex(current, elements, loop);
     const _previousIndex = getPreviousIndex(current, elements, loop);
-    const nextIndex = dir === 'rtl' ? _previousIndex : _nextIndex;
-    const previousIndex = dir === 'rtl' ? _nextIndex : _previousIndex;
+    const nextIndex = dir === "rtl" ? _previousIndex : _nextIndex;
+    const previousIndex = dir === "rtl" ? _nextIndex : _previousIndex;
 
     switch (event.key) {
-      case 'ArrowRight': {
-        if (orientation === 'horizontal') {
+      case "ArrowRight": {
+        if (orientation === "horizontal") {
           event.stopPropagation();
           event.preventDefault();
           elements[nextIndex].focus();
@@ -120,8 +134,8 @@ export function createScopedKeydownHandler<T extends HTMLElement = HTMLElement>(
         break;
       }
 
-      case 'ArrowLeft': {
-        if (orientation === 'horizontal') {
+      case "ArrowLeft": {
+        if (orientation === "horizontal") {
           event.stopPropagation();
           event.preventDefault();
           elements[previousIndex].focus();
@@ -131,8 +145,8 @@ export function createScopedKeydownHandler<T extends HTMLElement = HTMLElement>(
         break;
       }
 
-      case 'ArrowUp': {
-        if (orientation === 'vertical') {
+      case "ArrowUp": {
+        if (orientation === "vertical") {
           event.stopPropagation();
           event.preventDefault();
           elements[_previousIndex].focus();
@@ -142,8 +156,8 @@ export function createScopedKeydownHandler<T extends HTMLElement = HTMLElement>(
         break;
       }
 
-      case 'ArrowDown': {
-        if (orientation === 'vertical') {
+      case "ArrowDown": {
+        if (orientation === "vertical") {
           event.stopPropagation();
           event.preventDefault();
           elements[_nextIndex].focus();
@@ -153,14 +167,14 @@ export function createScopedKeydownHandler<T extends HTMLElement = HTMLElement>(
         break;
       }
 
-      case 'Home': {
+      case "Home": {
         event.stopPropagation();
         event.preventDefault();
         if (!isElementDisabled(elements[0])) elements[0].focus();
         break;
       }
 
-      case 'End': {
+      case "End": {
         event.stopPropagation();
         event.preventDefault();
         const last = elements.length - 1;

@@ -1,9 +1,9 @@
 // Import Dependencies
-import { ElementType, Fragment, ReactNode } from 'react';
+import { ElementType, Fragment, ReactNode } from "react";
 
 // Local Imports
-import { APP_NAME } from '@/constants/app';
-import { useDocumentTitle } from '@/hooks/index';
+import { APP_NAME } from "@/constants/app";
+import { useDocumentTitle } from "@/hooks/index";
 
 // ----------------------------------------------------------------------
 
@@ -14,7 +14,7 @@ type PageProps<T extends ElementType = typeof Fragment> = {
 } & React.ComponentPropsWithoutRef<T>;
 
 function Page<T extends ElementType = typeof Fragment>({
-  title = '',
+  title = "",
   component,
   children,
   ...rest

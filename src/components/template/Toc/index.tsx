@@ -1,14 +1,18 @@
 // Import Dependencies
-import { Link, useLocation } from 'react-router';
-import clsx from 'clsx';
-import { useEffect, useRef, useState } from 'react';
-import { Bars2Icon, ListBulletIcon, XMarkIcon } from '@heroicons/react/24/outline';
+import { Link, useLocation } from "react-router";
+import clsx from "clsx";
+import { useEffect, useRef, useState } from "react";
+import {
+  Bars2Icon,
+  ListBulletIcon,
+  XMarkIcon,
+} from "@heroicons/react/24/outline";
 
 // Local Imports
-import { useBreakpointsContext } from '@/app/contexts/breakpoint/context';
-import { useDisclosure } from '@/hooks';
-import { Button } from '@/components/ui';
-import { getHeadings, HeadingItem } from './utils';
+import { useBreakpointsContext } from "@/app/contexts/breakpoint/context";
+import { useDisclosure } from "@/hooks";
+import { Button } from "@/components/ui";
+import { getHeadings, HeadingItem } from "./utils";
 
 interface ItemProps {
   active: boolean;
@@ -73,16 +77,18 @@ export function Toc({ wrapperSelector }: TocProps) {
     headingsRef.current = _headings;
     setHeadings(_headings);
     setActive(
-      getActiveElement(_headings.map((d) => d.getNode()?.getBoundingClientRect() || new DOMRect())),
+      getActiveElement(
+        _headings.map((d) => d.getNode()?.getBoundingClientRect() || new DOMRect()),
+      ),
     );
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
     if (hash) {
-      const element = document.getElementById(hash.replace('#', ''));
+      const element = document.getElementById(hash.replace("#", ""));
       element?.scrollIntoView();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -96,7 +102,12 @@ export function Toc({ wrapperSelector }: TocProps) {
     return (
       <>
         <div className="fixed bottom-3 right-3 z-10 rounded-full bg-white dark:bg-dark-700">
-          <Button onClick={open} color="primary" className="size-14 rounded-full" isIcon>
+          <Button
+            onClick={open}
+            color="primary"
+            className="size-14 rounded-full"
+            isIcon
+          >
             <Bars2Icon className="size-7" />
           </Button>
         </div>
@@ -108,7 +119,12 @@ export function Toc({ wrapperSelector }: TocProps) {
                 <ListBulletIcon className="size-6" />
                 <span>Table of Content</span>
               </h3>
-              <Button onClick={close} isIcon variant="flat" className="size-6 rounded-full">
+              <Button
+                onClick={close}
+                isIcon
+                variant="flat"
+                className="size-6 rounded-full"
+              >
                 <XMarkIcon className="size-4.5" />
               </Button>
             </div>
@@ -137,7 +153,12 @@ export function Toc({ wrapperSelector }: TocProps) {
       </h3>
       <div className="custom-scrollbar mt-3 flex h-full flex-col overflow-y-auto">
         {filteredHeadings.map((item, i) => (
-          <Item key={item.id} active={i === active} id={item.id} content={item.content} />
+          <Item
+            key={item.id}
+            active={i === active}
+            id={item.id}
+            content={item.content}
+          />
         ))}
       </div>
     </div>
@@ -149,10 +170,10 @@ function Item({ active, id, content, ...rest }: ItemProps) {
     <Link
       to={`#${id}`}
       className={clsx(
-        'inline-flex h-9 min-w-0 shrink-0 items-center border-l px-3 transition-colors',
+        "inline-flex h-9 min-w-0 shrink-0 items-center border-l px-3 transition-colors",
         active
-          ? 'this:primary border-current bg-this-darker/[.08] font-medium text-this-darker dark:bg-this-lighter/10 dark:text-this-lighter'
-          : 'dark:border-dark-600',
+          ? "this:primary border-current bg-this-darker/[.08] font-medium text-this-darker dark:bg-this-lighter/10 dark:text-this-lighter"
+          : "dark:border-dark-600",
       )}
       {...rest}
     >

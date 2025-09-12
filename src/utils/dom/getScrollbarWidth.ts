@@ -1,4 +1,4 @@
-import { isServer } from '../isServer';
+import { isServer } from "../isServer";
 
 /**
  * Calculates the width of the scrollbar combined with the right padding of the document body.

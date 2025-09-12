@@ -1,11 +1,11 @@
 // Import Dependencies
-import { ViewColumnsIcon } from '@heroicons/react/24/outline';
-import { Table } from '@tanstack/react-table';
+import { ViewColumnsIcon } from "@heroicons/react/24/outline";
+import { Table } from "@tanstack/react-table";
 
 // Local Imports
-import { TableSettings } from '@/components/shared/table/TableSettings';
-import { ResponsiveFilter } from '@/components/shared/table/ResponsiveFilter';
-import { useBreakpointsContext } from '@/app/contexts/breakpoint/context';
+import { TableSettings } from "@/components/shared/table/TableSettings";
+import { ResponsiveFilter } from "@/components/shared/table/ResponsiveFilter";
+import { useBreakpointsContext } from "@/app/contexts/breakpoint/context";
 
 // ----------------------------------------------------------------------
 
@@ -13,7 +13,7 @@ export function TableConfig<TData>({ table }: { table: Table<TData> }) {
   const { smAndDown } = useBreakpointsContext();
   return (
     <ResponsiveFilter
-      anchor={{ to: 'bottom end', gap: 12 }}
+      anchor={{ to: "bottom end", gap: 12 }}
       buttonContent={
         <>
           <ViewColumnsIcon className="size-4" />
@@ -21,7 +21,7 @@ export function TableConfig<TData>({ table }: { table: Table<TData> }) {
         </>
       }
       classNames={{
-        button: 'border-solid!',
+        button: "border-solid!",
       }}
     >
       {smAndDown ? (
@@ -31,7 +31,7 @@ export function TableConfig<TData>({ table }: { table: Table<TData> }) {
           </p>
         </div>
       ) : (
-        <h3 className="text-sm-plus dark:text-dark-100 px-3 pt-2.5 font-medium tracking-wide text-gray-800">
+        <h3 className="text-sm-plus dark:text-dark-100 px-3 pt-2.5 pb-2 border-b border-gray-300 font-medium tracking-wide text-gray-800">
           Table View
         </h3>
       )}

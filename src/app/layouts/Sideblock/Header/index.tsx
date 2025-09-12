@@ -1,18 +1,18 @@
 // Import Dependencies
-import { MagnifyingGlassIcon } from '@heroicons/react/24/outline';
-import clsx from 'clsx';
+import { MagnifyingGlassIcon } from "@heroicons/react/24/outline";
+import clsx from "clsx";
 
 // Local Imports
-import SearchIcon from '@/assets/dualicons/search.svg?react';
-import { RightSidebar } from '@/components/template/RightSidebar';
-import { LanguageSelector } from '@/components/template/LanguageSelector';
-import { Notifications } from '@/components/template/Notifications';
-import { Button } from '@/components/ui';
-import { SidebarToggleBtn } from '@/components/shared/SidebarToggleBtn';
-import { useBreakpointsContext } from '@/app/contexts/breakpoint/context';
-import { Profile } from '../Profile';
-import { Search } from '@/components/template/Search';
-import { useThemeContext } from '@/app/contexts/theme/context';
+import SearchIcon from "@/assets/dualicons/search.svg?react";
+import { RightSidebar } from "@/components/template/RightSidebar";
+import { LanguageSelector } from "@/components/template/LanguageSelector";
+import { Notifications } from "@/components/template/Notifications";
+import { Button } from "@/components/ui";
+import { SidebarToggleBtn } from "@/components/shared/SidebarToggleBtn";
+import { useBreakpointsContext } from "@/app/contexts/breakpoint/context";
+import { Profile } from "../Profile";
+import { Search } from "@/components/template/Search";
+import { useThemeContext } from "@/app/contexts/theme/context";
 
 // ----------------------------------------------------------------------
 
@@ -23,8 +23,8 @@ export function Header() {
   return (
     <header
       className={clsx(
-        'app-header transition-content sticky top-0 z-20 flex h-[65px] items-center gap-1 border-b border-gray-200 bg-white/80 px-(--margin-x) backdrop-blur-sm backdrop-saturate-150 dark:border-dark-600 max-sm:justify-between',
-        cardSkin === 'bordered' ? 'dark:bg-dark-900/80' : 'dark:bg-dark-700/80',
+        "app-header transition-content sticky top-0 z-20 flex h-[65px] items-center gap-1 border-b border-gray-200 bg-white/80 px-(--margin-x) backdrop-blur-sm backdrop-saturate-150 dark:border-dark-600 max-sm:justify-between",
+        cardSkin === "bordered" ? "dark:bg-dark-900/80" : "dark:bg-dark-700/80",
       )}
     >
       <div className="contents xl:hidden">
@@ -57,7 +57,10 @@ export function Header() {
                         d="M3.5.5h12c1.7 0 3 1.3 3 3v13c0 1.7-1.3 3-3 3h-12c-1.7 0-3-1.3-3-3v-13c0-1.7 1.3-3 3-3z"
                         opacity="0.4"
                       ></path>
-                      <path fill="currentColor" d="M11.8 6L8 15.1h-.9L10.8 6h1z"></path>
+                      <path
+                        fill="currentColor"
+                        d="M11.8 6L8 15.1h-.9L10.8 6h1z"
+                      ></path>
                     </svg>
                   </button>
                 )}
@@ -80,4 +83,4 @@ export function Header() {
       </div>
     </header>
   );
-}
+} 

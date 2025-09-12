@@ -1,8 +1,8 @@
-import { ReactNode, useLayoutEffect } from 'react';
+import { ReactNode, useLayoutEffect } from "react";
 
 // Local Imports
-import { useLocalStorage, useMediaQuery } from '@/hooks/index';
-import { ThemeContext, type ThemeContextValue } from './context';
+import { useLocalStorage, useMediaQuery } from "@/hooks/index";
+import { ThemeContext, type ThemeContextValue } from "./context";
 import {
   CardSkin,
   DarkColor,
@@ -13,9 +13,9 @@ import {
   ThemeConfig,
   ThemeLayout,
   ThemeMode,
-} from '@/configs/@types/theme';
-import { defaultTheme } from '@/configs/theme';
-import { colors } from '@/constants/colors';
+} from "@/configs/@types/theme";
+import { defaultTheme } from "@/configs/theme";
+import { colors } from "@/constants/colors";
 
 // ----------------------------------------------------------------------
 
@@ -36,14 +36,14 @@ const initialState: ThemeContextValue = {
   setSettings: () => {},
 };
 
-const COLOR_SCHEME_QUERY = '(prefers-color-scheme: dark)';
+const COLOR_SCHEME_QUERY = "(prefers-color-scheme: dark)";
 
 const _html = document?.documentElement;
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const isDarkOS = useMediaQuery(COLOR_SCHEME_QUERY);
 
-  const [settings, setSettings] = useLocalStorage<ThemeConfig>('settings', {
+  const [settings, setSettings] = useLocalStorage<ThemeConfig>("settings", {
     themeMode: initialState.themeMode,
     themeLayout: initialState.themeLayout,
     cardSkin: initialState.cardSkin,
@@ -54,7 +54,9 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     notification: { ...initialState.notification },
   });
 
-  const isDark = (settings.themeMode === 'system' && isDarkOS) || settings.themeMode === 'dark';
+  const isDark =
+    (settings.themeMode === "system" && isDarkOS) ||
+    settings.themeMode === "dark";
 
   const setThemeMode = (val: ThemeMode) => {
     setSettings((prevSettings) => ({
@@ -107,7 +109,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     }));
   };
 
-  const setNotificationPosition = (val: Notification['position']) => {
+  const setNotificationPosition = (val: Notification["position"]) => {
     setSettings((prevSettings) => ({
       ...prevSettings,
       notification: {
@@ -158,13 +160,13 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   };
 
   useLayoutEffect(() => {
-    if (isDark) _html?.classList.add('dark');
-    else _html?.classList.remove('dark');
+    if (isDark) _html?.classList.add("dark");
+    else _html?.classList.remove("dark");
   }, [isDark]);
 
   useLayoutEffect(() => {
-    if (settings.isMonochrome) document.body.classList.add('is-monochrome');
-    else document.body.classList.remove('is-monochrome');
+    if (settings.isMonochrome) document.body.classList.add("is-monochrome");
+    else document.body.classList.remove("is-monochrome");
   }, [settings.isMonochrome]);
 
   useLayoutEffect(() => {

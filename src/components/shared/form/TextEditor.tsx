@@ -6,16 +6,20 @@ import {
   useLayoutEffect,
   useRef,
   ReactNode,
-} from 'react';
-import clsx from 'clsx';
-import Quill from 'quill';
-import type { Delta as DeltaStatic } from 'quill';
-import quillCSS from 'quill/dist/quill.snow.css?inline';
+} from "react";
+import clsx from "clsx";
+import Quill from "quill";
+import type { Delta as DeltaStatic } from "quill";
+import quillCSS from "quill/dist/quill.snow.css?inline";
 
 // Local Imports
-import { InputErrorMsg } from '@/components/ui';
-import { useUncontrolled } from '@/hooks';
-import { injectStyles, insertStylesToHead, makeStyleTag } from '@/utils/dom/injectStylesToHead';
+import { InputErrorMsg } from "@/components/ui";
+import { useUncontrolled } from "@/hooks";
+import {
+  injectStyles,
+  insertStylesToHead,
+  makeStyleTag,
+} from "@/utils/dom/injectStylesToHead";
 
 // ----------------------------------------------------------------------
 
@@ -28,8 +32,8 @@ const sheet = makeStyleTag();
 injectStyles(sheet, styles);
 insertStylesToHead(sheet);
 
-const Delta = Quill.import('delta');
-const DEFAULT_PLACEHOLDER = 'Type here...';
+const Delta = Quill.import("delta");
+const DEFAULT_PLACEHOLDER = "Type here...";
 
 type RangeStatic = {
   index: number;
@@ -40,7 +44,11 @@ interface TextEditorProps {
   readOnly?: boolean;
   value?: DeltaStatic;
   defaultValue?: DeltaStatic;
-  onTextChange?: (delta: DeltaStatic, oldDelta: DeltaStatic, source: string) => void;
+  onTextChange?: (
+    delta: DeltaStatic,
+    oldDelta: DeltaStatic,
+    source: string,
+  ) => void;
   onSelectionChange?: (
     range: RangeStatic | null,
     oldRange: RangeStatic | null,
@@ -108,10 +116,12 @@ const TextEditor = forwardRef<TextEditorRef, TextEditorProps>(
       const container = containerRef.current;
       if (!container) return;
 
-      const editorContainer = container.appendChild(container.ownerDocument.createElement('div'));
+      const editorContainer = container.appendChild(
+        container.ownerDocument.createElement("div"),
+      );
 
       const quill = new Quill(editorContainer, {
-        theme: 'snow',
+        theme: "snow",
         placeholder: placeholder || DEFAULT_PLACEHOLDER,
         modules: modules || {},
       });
@@ -124,7 +134,7 @@ const TextEditor = forwardRef<TextEditorRef, TextEditorProps>(
 
       quill.on(Quill.events.TEXT_CHANGE, (...args) => {
         const [delta, oldDelta, source] = args;
-        if (source === 'user') {
+        if (source === "user") {
           const newContent = quill.getContents();
           onChangeRef?.current(newContent, quill);
           onTextChangeRef.current?.(delta, oldDelta, source);
@@ -140,7 +150,7 @@ const TextEditor = forwardRef<TextEditorRef, TextEditorProps>(
         quill.off(Quill.events.TEXT_CHANGE);
         quill.off(Quill.events.SELECTION_CHANGE);
         quillRef.current = null;
-        container.innerHTML = '';
+        container.innerHTML = "";
       };
       // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [readOnly, modules, placeholder]);
@@ -165,14 +175,28 @@ const TextEditor = forwardRef<TextEditorRef, TextEditorProps>(
     }, [value]);
 
     return (
-      <div className={clsx('flex flex-col', className, error && 'ql-error', classNames?.root)}>
+      <div
+        className={clsx(
+          "flex flex-col",
+          className,
+          error && "ql-error",
+          classNames?.root,
+        )}
+      >
         {label && <label>{label}</label>}
         <div
-          className={clsx('ql-container', label && 'mt-1.5!', classNames?.container)}
+          className={clsx(
+            "ql-container",
+            label && "mt-1.5!",
+            classNames?.container,
+          )}
           ref={containerRef}
         ></div>
 
-        <InputErrorMsg when={!!error && typeof error !== 'boolean'} className={classNames?.error}>
+        <InputErrorMsg
+          when={!!error && typeof error !== "boolean"}
+          className={classNames?.error}
+        >
           {error}
         </InputErrorMsg>
       </div>
@@ -180,7 +204,7 @@ const TextEditor = forwardRef<TextEditorRef, TextEditorProps>(
   },
 );
 
-TextEditor.displayName = 'TextEditor';
+TextEditor.displayName = "TextEditor";
 
 export { TextEditor, Delta, Quill };
 export type { DeltaStatic, TextEditorProps, TextEditorRef };

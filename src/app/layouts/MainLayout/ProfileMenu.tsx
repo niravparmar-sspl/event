@@ -1,26 +1,31 @@
 // Import Dependencies
-import { Fragment, useState } from 'react';
-import { useNavigate } from 'react-router';
-import { Dialog, DialogPanel, Transition, TransitionChild } from '@headlessui/react';
+import  { Fragment, useState } from "react";
+import { useNavigate } from "react-router";
+import {
+  Dialog,
+  DialogPanel,
+  Transition,
+  TransitionChild,
+} from "@headlessui/react";
 import {
   ArrowLeftStartOnRectangleIcon,
   ChevronRightIcon,
   ArrowLeftIcon,
   MagnifyingGlassIcon,
-} from '@heroicons/react/24/outline';
-import { XMarkIcon } from '@heroicons/react/24/solid';
+} from "@heroicons/react/24/outline";
+import { XMarkIcon } from "@heroicons/react/24/solid";
 
 // Local Imports
-import { Avatar, Button, Input } from '@/components/ui';
+import { Avatar, Button, Input } from "@/components/ui";
 
-// Import SVG Icons from Bold-DuoTone as React Components
-import HomeIcon from '@/assets/Bold-DuoTone/home-angle.svg?react';
-import SearchIcon from '@/assets/Bold-DuoTone/magnifer-zoom.svg?react';
-import ChartBarIcon from '@/assets/Bold-DuoTone/chart-2.svg?react';
-import ListBulletIcon from '@/assets/Bold-DuoTone/checklist-minimalistic.svg?react';
-import DocumentTextIcon from '@/assets/Bold-DuoTone/document-text.svg?react';
-import UserIcon from '@/assets/Bold-DuoTone/user.svg?react';
-import KeyIcon from '@/assets/Bold-DuoTone/key-minimalistic.svg?react';
+// Import SVG Icons from Bold-DuoTone as React Components  
+import HomeIcon from "@/assets/Bold-DuoTone/home-angle.svg?react";
+import SearchIcon from "@/assets/Bold-DuoTone/magnifer-zoom.svg?react";
+import ChartBarIcon from "@/assets/Bold-DuoTone/chart-2.svg?react";
+import ListBulletIcon from "@/assets/Bold-DuoTone/checklist-minimalistic.svg?react";
+import DocumentTextIcon from "@/assets/Bold-DuoTone/document-text.svg?react";
+import UserIcon from "@/assets/Bold-DuoTone/user.svg?react";
+import KeyIcon from "@/assets/Bold-DuoTone/key-minimalistic.svg?react";
 
 // ----------------------------------------------------------------------
 
@@ -32,67 +37,67 @@ interface ProfileDrawerProps {
 export function ProfileMenu({ isOpen, onClose }: ProfileDrawerProps) {
   const navigate = useNavigate();
 
-  const [reportsSearch, setReportsSearch] = useState('');
-  const [organizationSearch, setOrganizationSearch] = useState('');
-  const [currentView, setCurrentView] = useState<
-    'main' | 'org-home' | 'organization-lists' | 'reports'
-  >('main');
-  const [orgHomeSearch, setOrgHomeSearch] = useState('');
+  const [reportsSearch, setReportsSearch] = useState("");
+  const [organizationSearch, setOrganizationSearch] = useState("");
+  const [currentView, setCurrentView] = useState<'main' | 'org-home' | 'organization-lists' | 'reports'>('main');
+  const [orgHomeSearch, setOrgHomeSearch] = useState("");
+
+
 
   const reports = [
-    { name: 'Scheduled Reports', isCategory: false },
-    { name: 'Customer Transfer Report', isCategory: false },
-    { name: 'Skipped Auto Transfer Report', isCategory: false },
-    { name: 'DMS Sync Summary Report', isCategory: false },
-    { name: 'Predictive Battery Depletion Report', isCategory: false },
-    { name: 'Active Rooftop & Tracker Report', isCategory: false },
-    { name: 'Account Summary Report', isCategory: false },
+    { name: "Scheduled Reports", isCategory: false },
+    { name: "Customer Transfer Report", isCategory: false },
+    { name: "Skipped Auto Transfer Report", isCategory: false },
+    { name: "DMS Sync Summary Report", isCategory: false },
+    { name: "Predictive Battery Depletion Report", isCategory: false },
+    { name: "Active Rooftop & Tracker Report", isCategory: false },
+    { name: "Account Summary Report", isCategory: false }
   ];
 
   const organizationDeviceLists = [
-    { name: 'GPS Tracker List', path: 'report/GPSTrackerList' },
-    { name: 'Customer List', path: '' },
-    { name: 'Dealership List', path: '' },
-    { name: 'Bluetooth Hub List', path: '' },
-    { name: 'Bluetooth Tag List', path: '' },
-    { name: 'Active Map View List', path: '' },
+    { name: "GPS Tracker List", path: "report/GPSTrackerList" },
+    { name: "Customer List",  path : "" },
+    { name: "Dealership List", path : "" },
+    { name: "Bluetooth Hub List", path : "" },
+    { name: "Bluetooth Tag List", path : "" },
+    { name: "Active Map View List", path : "" },
   ];
 
   const orgHomeItems = [
-    { name: 'Dealer Test EF', isMainCategory: true },
-    { name: 'Dealer Test EF 2', isMainCategory: false },
-    { name: 'Koons Automotive', isMainCategory: false },
-    { name: 'Dealer Test EF 3', isMainCategory: false },
-    { name: 'Indian Tracker', isMainCategory: false },
-    { name: 'Nice Move', isMainCategory: true },
-    { name: 'Superior Automotive Group', isMainCategory: true },
-    { name: 'TrackSafe', isMainCategory: true },
-    { name: 'Waypoint', isMainCategory: true },
-    { name: 'Adams Auto', isMainCategory: false },
-    { name: 'Alderman Automotive', isMainCategory: false },
-    { name: 'Atlas Motors LLC', isMainCategory: false },
-    { name: 'Auto Giant', isMainCategory: false },
-    { name: 'Auto Giant 1', isMainCategory: false },
-    { name: 'Auto Giant Demo', isMainCategory: false },
-    { name: 'Auto Giant Test', isMainCategory: false },
-    { name: 'Auto United', isMainCategory: false },
-    { name: 'Autobarn', isMainCategory: false },
-    { name: 'Test Auto Group', isMainCategory: false },
-    { name: 'Demo Auto Group', isMainCategory: false },
-    { name: 'Axis Chevrolet', isMainCategory: false },
-    { name: 'Barnett Auto Group', isMainCategory: false },
+    { name: "Dealer Test EF", isMainCategory: true },
+    { name: "Dealer Test EF 2", isMainCategory: false },
+    { name: "Koons Automotive", isMainCategory: false },
+    { name: "Dealer Test EF 3", isMainCategory: false },
+    { name: "Indian Tracker", isMainCategory: false },
+    { name: "Nice Move", isMainCategory: true },
+    { name: "Superior Automotive Group", isMainCategory: true },
+    { name: "TrackSafe", isMainCategory: true },
+    { name: "Waypoint", isMainCategory: true },
+    { name: "Adams Auto", isMainCategory: false },
+    { name: "Alderman Automotive", isMainCategory: false },
+    { name: "Atlas Motors LLC", isMainCategory: false },
+    { name: "Auto Giant", isMainCategory: false },
+    { name: "Auto Giant 1", isMainCategory: false },
+    { name: "Auto Giant Demo", isMainCategory: false },
+    { name: "Auto Giant Test", isMainCategory: false },
+    { name: "Auto United", isMainCategory: false },
+    { name: "Autobarn", isMainCategory: false },
+    { name: "Test Auto Group", isMainCategory: false },
+    { name: "Demo Auto Group", isMainCategory: false },
+    { name: "Axis Chevrolet", isMainCategory: false },
+    { name: "Barnett Auto Group", isMainCategory: false }
   ];
 
-  const filteredReports = reports.filter((report) =>
-    report.name.toLowerCase().includes(reportsSearch.toLowerCase()),
+  const filteredReports = reports.filter(report =>
+    report.name.toLowerCase().includes(reportsSearch.toLowerCase())
   );
 
-  const filteredOrganizationLists = organizationDeviceLists.filter((item) =>
-    item.name.toLowerCase().includes(organizationSearch.toLowerCase()),
+  const filteredOrganizationLists = organizationDeviceLists.filter(item =>
+    item.name.toLowerCase().includes(organizationSearch.toLowerCase())
   );
 
-  const filteredOrgHomeItems = orgHomeItems.filter((item) =>
-    item.name.toLowerCase().includes(orgHomeSearch.toLowerCase()),
+  const filteredOrgHomeItems = orgHomeItems.filter(item =>
+    item.name.toLowerCase().includes(orgHomeSearch.toLowerCase())
   );
 
   const handleBackToMain = () => {
@@ -104,7 +109,7 @@ export function ProfileMenu({ isOpen, onClose }: ProfileDrawerProps) {
 
   const handleLogout = () => {
     // Handle logout logic here
-    console.log('Logout clicked');
+    console.log("Logout clicked");
     handleClose();
   };
 
@@ -160,16 +165,24 @@ export function ProfileMenu({ isOpen, onClose }: ProfileDrawerProps) {
 
             {/* Profile Section - Always visible */}
             <div className="flex items-start gap-4 px-6 -mt-2">
-              <Avatar size={12} initialColor="primary" name="John Doe" />
+              <Avatar
+                size={12}
+                initialColor="primary"
+                name="John Doe"
+              />
               <div className="flex-1 min-w-0">
-                <h4 className="text-lg font-semibold text-gray-800 dark:text-dark-50">John Doe</h4>
-                <p className="text-sm text-gray-500 dark:text-dark-300">Administrator</p>
+                <h4 className="text-lg font-semibold text-gray-800 dark:text-dark-50">
+                  John Doe
+                </h4>
+                <p className="text-sm text-gray-500 dark:text-dark-300">
+                  Administrator
+                </p>
               </div>
             </div>
-
+            
             {/* Divider */}
             <div className="border-t border-gray-200 dark:border-dark-600 mx-6 mt-5"></div>
-
+            
             {/* Navigation Menu */}
             <div className="flex-1 overflow-hidden relative">
               {/* Main View */}
@@ -185,7 +198,7 @@ export function ProfileMenu({ isOpen, onClose }: ProfileDrawerProps) {
               >
                 <div className="absolute inset-0 px-4 py-4 space-y-1 overflow-y-auto">
                   {/* Org Home */}
-                  <div
+                  <div 
                     className="group flex items-center justify-between px-3 py-2 text-sm text-gray-700 dark:text-dark-200 hover:bg-primary-50 hover:text-primary-700 dark:hover:bg-primary-900/20 dark:hover:text-primary-300 rounded-lg cursor-pointer transition-all duration-200 ease-in-out"
                     onClick={() => setCurrentView('org-home')}
                   >
@@ -209,21 +222,20 @@ export function ProfileMenu({ isOpen, onClose }: ProfileDrawerProps) {
                   </div>
 
                   {/* Organization and Device Lists */}
-                  <div
+                  <div 
                     className="group flex items-center justify-between px-3 py-2 text-sm text-gray-700 dark:text-dark-200 hover:bg-primary-50 hover:text-primary-700 dark:hover:bg-primary-900/20 dark:hover:text-primary-300 rounded-lg cursor-pointer transition-all duration-200 ease-in-out"
                     onClick={() => setCurrentView('organization-lists')}
                   >
                     <div className="flex items-center gap-3 transition-all duration-200">
                       <ListBulletIcon className="size-5 transition-colors duration-200 group-hover:text-primary-600 dark:group-hover:text-primary-400" />
-                      <span className="transition-colors duration-200">
-                        Organization and Device Lists
-                      </span>
+                      <span className="transition-colors duration-200">Organization and Device Lists</span>
                     </div>
                     <ChevronRightIcon className="size-4 transition-colors duration-200 group-hover:text-primary-600 dark:group-hover:text-primary-400 text-gray-400" />
                   </div>
 
+
                   {/* Super Admin Reports */}
-                  <div
+                  <div 
                     className="group flex items-center justify-between px-3 py-2 text-sm text-gray-700 dark:text-dark-200 hover:bg-primary-50 hover:text-primary-700 dark:hover:bg-primary-900/20 dark:hover:text-primary-300 rounded-lg cursor-pointer transition-all duration-200 ease-in-out"
                     onClick={() => setCurrentView('reports')}
                   >
@@ -233,6 +245,7 @@ export function ProfileMenu({ isOpen, onClose }: ProfileDrawerProps) {
                     </div>
                     <ChevronRightIcon className="size-4 transition-colors duration-200 group-hover:text-primary-600 dark:group-hover:text-primary-400 text-gray-400" />
                   </div>
+
 
                   {/* Second Divider */}
                   <div className="border-t border-gray-200 dark:border-dark-600 my-4"></div>
@@ -287,7 +300,7 @@ export function ProfileMenu({ isOpen, onClose }: ProfileDrawerProps) {
                       value={orgHomeSearch}
                       onChange={(e) => setOrgHomeSearch(e.target.value)}
                       classNames={{
-                        input: 'text-sm h-9 border-gray-200 dark:border-dark-500',
+                        input: "text-sm h-9 border-gray-200 dark:border-dark-500"
                       }}
                       prefix={<MagnifyingGlassIcon className="size-4 text-gray-400" />}
                     />
@@ -296,7 +309,7 @@ export function ProfileMenu({ isOpen, onClose }: ProfileDrawerProps) {
                   {/* Org Home Items */}
                   <div className="flex-1 px-4 pb-4 space-y-1 overflow-y-auto scrollbar-thin">
                     {filteredOrgHomeItems.map((item, index) => (
-                      <div
+                      <div 
                         key={index}
                         className={`group flex items-center px-3 py-2 text-sm  dark:text-dark-200 hover:bg-primary-50 hover:text-primary-700 dark:hover:bg-primary-900/20 dark:hover:text-primary-300 rounded-lg cursor-pointer transition-all duration-200 ease-in-out ${
                           item.isMainCategory ? 'font-medium text-gray-700' : 'pl-6 text-gray-600'
@@ -345,7 +358,7 @@ export function ProfileMenu({ isOpen, onClose }: ProfileDrawerProps) {
                       value={organizationSearch}
                       onChange={(e) => setOrganizationSearch(e.target.value)}
                       classNames={{
-                        input: 'text-sm h-9 border-gray-200 dark:border-dark-500',
+                        input: "text-sm h-9 border-gray-200 dark:border-dark-500"
                       }}
                       prefix={<MagnifyingGlassIcon className="size-4 text-gray-400" />}
                     />
@@ -354,13 +367,13 @@ export function ProfileMenu({ isOpen, onClose }: ProfileDrawerProps) {
                   {/* Organization Lists Items */}
                   <div className="flex-1 px-4 pb-4 space-y-1 overflow-y-auto scrollbar-thin">
                     {filteredOrganizationLists.map((item, index) => (
-                      <div
+                      <div 
                         key={index}
                         className="group flex items-center px-3 py-2 text-sm dark:text-dark-200 hover:bg-primary-50 hover:text-primary-700 dark:hover:bg-primary-900/20 dark:hover:text-primary-300 rounded-lg cursor-pointer transition-all duration-200 ease-in-out text-gray-600"
                         onClick={() => {
                           if (item.path) {
                             handleNavigateToPage(item.path);
-                          }
+                          } 
                           // Add more navigation cases as needed for other list items
                         }}
                       >
@@ -407,7 +420,7 @@ export function ProfileMenu({ isOpen, onClose }: ProfileDrawerProps) {
                       value={reportsSearch}
                       onChange={(e) => setReportsSearch(e.target.value)}
                       classNames={{
-                        input: 'text-sm h-9 border-gray-200 dark:border-dark-500',
+                        input: "text-sm h-9 border-gray-200 dark:border-dark-500"
                       }}
                       prefix={<MagnifyingGlassIcon className="size-4 text-gray-400" />}
                     />
@@ -416,9 +429,10 @@ export function ProfileMenu({ isOpen, onClose }: ProfileDrawerProps) {
                   {/* Reports Items */}
                   <div className="flex-1 px-4 pb-4 space-y-1 overflow-y-auto scrollbar-thin">
                     {filteredReports.map((report, index) => (
-                      <div
+                      <div 
                         key={index}
-                        className={`group flex items-center px-3 py-2 text-sm dark:text-dark-200 hover:bg-primary-50 hover:text-primary-700 dark:hover:bg-primary-900/20 dark:hover:text-primary-300 rounded-lg cursor-pointer transition-all duration-200 ease-in-out ${'text-gray-700'}`}
+                        className={`group flex items-center px-3 py-2 text-sm dark:text-dark-200 hover:bg-primary-50 hover:text-primary-700 dark:hover:bg-primary-900/20 dark:hover:text-primary-300 rounded-lg cursor-pointer transition-all duration-200 ease-in-out ${'text-gray-700'
+                        }`}
                       >
                         <span className="transition-colors duration-200">{report.name}</span>
                       </div>
@@ -427,32 +441,34 @@ export function ProfileMenu({ isOpen, onClose }: ProfileDrawerProps) {
                 </div>
               </Transition>
             </div>
-
-            {/* Logout Button - With fade animation */}
-            <Transition
-              show={currentView === 'main'}
-              as={Fragment}
-              enter="transition-opacity duration-100 ease-out"
-              enterFrom="opacity-0"
-              enterTo="opacity-100"
-              leave="transition-opacity duration-100 ease-in"
-              leaveFrom="opacity-100"
-              leaveTo="opacity-0"
-            >
-              <div className="p-6">
-                <Button
-                  onClick={handleLogout}
-                  variant="outlined"
-                  className="h-10 w-full space-x-2 rtl:space-x-reverse"
-                >
-                  <ArrowLeftStartOnRectangleIcon className="size-5 text-primary-600 dark:text-primary-400" />
-                  <span className="text-primary-600 dark:text-primary-400">Logout</span>
-                </Button>
-              </div>
-            </Transition>
+            
+                         {/* Logout Button - With fade animation */}
+             <Transition
+               show={currentView === 'main'}
+               as={Fragment}
+               enter="transition-opacity duration-100 ease-out"
+               enterFrom="opacity-0"
+               enterTo="opacity-100"
+               leave="transition-opacity duration-100 ease-in"
+               leaveFrom="opacity-100"
+               leaveTo="opacity-0"
+             >
+               <div className="p-6">
+                 <Button
+                   onClick={handleLogout}
+                   variant="outlined"
+                   className="h-10 w-full space-x-2 rtl:space-x-reverse"
+                 >
+                   <ArrowLeftStartOnRectangleIcon className="size-5 text-primary-600 dark:text-primary-400" />
+                   <span className="text-primary-600 dark:text-primary-400">
+                     Logout
+                   </span>
+                 </Button>
+               </div>
+             </Transition>
           </DialogPanel>
         </TransitionChild>
       </Dialog>
     </Transition>
   );
-}
+} 

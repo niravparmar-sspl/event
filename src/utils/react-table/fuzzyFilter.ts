@@ -1,6 +1,11 @@
-import { rankItem } from '@tanstack/match-sorter-utils';
+import { rankItem } from "@tanstack/match-sorter-utils";
 
-export const fuzzyFilter = (row: any, columnId: string, value: string, addMeta: any): boolean => {
+export const fuzzyFilter = (
+  row: any,
+  columnId: string,
+  value: string,
+  addMeta: any
+): boolean => {
   // Rank the item
   const itemRank = rankItem(row.getValue(columnId), value);
 

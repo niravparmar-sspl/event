@@ -1,15 +1,16 @@
 // Import Dependencies
-import { ReactNode, useEffect, useRef, useState } from 'react';
+import { ReactNode, useEffect, useRef, useState } from "react";
 
 // Local Imports
-import { breakpoints } from '@/configs/breakpoints';
-import { isServer } from '@/utils/isServer';
-import { BreakpointsContext, type BreakpointsContextType } from './context';
+import { breakpoints } from "@/configs/breakpoints";
+import { isServer } from "@/utils/isServer";
+import { BreakpointsContext, type BreakpointsContextType } from "./context";
 
 // ----------------------------------------------------------------------
 
 export function BreakpointProvider({ children }: { children: ReactNode }) {
-  const [breakpointState, setBreakpointState] = useState<BreakpointsContextType>(getBreakpoint());
+  const [breakpointState, setBreakpointState] =
+    useState<BreakpointsContextType>(getBreakpoint());
 
   const resizeObserverRef = useRef<ResizeObserver | null>(null);
 
@@ -37,14 +38,16 @@ export function BreakpointProvider({ children }: { children: ReactNode }) {
     return null;
   }
 
-  return <BreakpointsContext value={breakpointState}>{children}</BreakpointsContext>;
+  return (
+    <BreakpointsContext value={breakpointState}>{children}</BreakpointsContext>
+  );
 }
 
 // Function to get the current breakpoint state
 function getBreakpoint() {
   if (isServer) {
     return {
-      name: '',
+      name: "",
       isXs: false,
       isSm: false,
       isMd: false,
@@ -65,21 +68,21 @@ function getBreakpoint() {
 
   const width = window.innerWidth;
 
-  let name = '';
+  let name = "";
 
   const xs = width < breakpoints.SM;
   const sm = width < breakpoints.MD && !xs;
   const md = width < breakpoints.LG && !(sm || xs);
   const lg = width < breakpoints.XL && !(md || sm || xs);
-  const xl = width < breakpoints['2XL'] && !(lg || md || sm || xs);
-  const the2xl = width >= breakpoints['2XL'];
+  const xl = width < breakpoints["2XL"] && !(lg || md || sm || xs);
+  const the2xl = width >= breakpoints["2XL"];
 
-  if (xs) name = 'xs';
-  if (sm) name = 'sm';
-  if (md) name = 'md';
-  if (lg) name = 'lg';
-  if (xl) name = 'xl';
-  if (the2xl) name = '2xl';
+  if (xs) name = "xs";
+  if (sm) name = "sm";
+  if (md) name = "md";
+  if (lg) name = "lg";
+  if (xl) name = "xl";
+  if (the2xl) name = "2xl";
 
   return {
     name,

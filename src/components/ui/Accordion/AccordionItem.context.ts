@@ -1,4 +1,4 @@
-import { createSafeContext } from '@/utils/createSafeContext';
+import { createSafeContext } from "@/utils/createSafeContext";
 
 interface AccordionItemContext {
   value: string;
@@ -6,5 +6,5 @@ interface AccordionItemContext {
 
 export const [AccordionItemContextProvider, useAccordionItemContext] =
   createSafeContext<AccordionItemContext>(
-    'useAccordionItemContext must be used within AccordionItemProvider',
+    "useAccordionItemContext must be used within AccordionItemProvider",
   );

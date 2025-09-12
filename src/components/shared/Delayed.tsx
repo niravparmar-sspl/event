@@ -1,5 +1,5 @@
 // Import Dependencies
-import { useEffect, useState, ReactNode } from 'react';
+import { useEffect, useState, ReactNode } from "react";
 
 // ----------------------------------------------------------------------
 
@@ -18,7 +18,7 @@ export function Delayed({ children, wait = 300 }: DelayedProps) {
     return () => clearTimeout(timer);
   }, [wait]);
 
-  if (!children) throw new Error('No children provided');
+  if (!children) throw new Error("No children provided");
 
   return isShown ? children : null;
 }

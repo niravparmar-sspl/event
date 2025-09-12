@@ -1,11 +1,11 @@
 // Import Dependencies
-import { ReactNode, HTMLAttributes } from 'react';
-import { NavLink } from 'react-router';
-import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/20/solid';
-import clsx from 'clsx';
+import { ReactNode, HTMLAttributes } from "react";
+import { NavLink } from "react-router";
+import { ChevronLeftIcon, ChevronRightIcon } from "@heroicons/react/20/solid";
+import clsx from "clsx";
 
 // Local Imports
-import { useLocaleContext } from '@/app/contexts/locale/context';
+import { useLocaleContext } from "@/app/contexts/locale/context";
 
 // ----------------------------------------------------------------------
 
@@ -19,13 +19,20 @@ export interface BreadcrumbsProps extends HTMLAttributes<HTMLUListElement> {
   className?: string;
 }
 
-function Breadcrumbs({ items = [], className, ...rest }: BreadcrumbsProps): ReactNode {
+function Breadcrumbs({
+  items = [],
+  className,
+  ...rest
+}: BreadcrumbsProps): ReactNode {
   const { isRtl } = useLocaleContext();
 
   const SeparatorIcon = isRtl ? ChevronLeftIcon : ChevronRightIcon;
 
   return (
-    <ul className={clsx('flex flex-wrap items-center gap-1.5', className)} {...rest}>
+    <ul
+      className={clsx("flex flex-wrap items-center gap-1.5", className)}
+      {...rest}
+    >
       {items.map((item, i) => (
         <li key={i} className="flex items-center gap-1.5">
           {item.path ? (

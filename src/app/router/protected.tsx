@@ -1,8 +1,8 @@
-import { Navigate, RouteObject } from 'react-router';
+import { Navigate, RouteObject } from "react-router";
 
-import AuthGuard from '@/middleware/AuthGuard';
-import { DynamicLayout } from '../layouts/DynamicLayout';
-import { AppLayout } from '../layouts/AppLayout';
+import AuthGuard from "@/middleware/AuthGuard";
+import { DynamicLayout } from "../layouts/DynamicLayout";
+import { AppLayout } from "../layouts/AppLayout";
 
 /**
  * Protected routes configuration
@@ -10,7 +10,7 @@ import { AppLayout } from '../layouts/AppLayout';
  * Uses AuthGuard middleware to verify user authentication
  */
 const protectedRoutes: RouteObject = {
-  id: 'protected',
+  id: "protected",
   Component: AuthGuard,
   children: [
     // The dynamic layout supports both the main layout and the sideblock.
@@ -22,28 +22,40 @@ const protectedRoutes: RouteObject = {
           element: <Navigate to="/dashboards/home" />,
         },
         {
-          path: 'dashboards',
+          path: "dashboards",
           children: [
             {
               index: true,
               element: <Navigate to="/dashboards/home" />,
             },
             {
-              path: 'home',
+              path: "home",
               lazy: async () => ({
-                Component: (await import('@/app/pages/dashboards/home')).default,
+                Component: (await import("@/app/pages/dashboards/home"))
+                  .default,
               }),
             },
           ],
         },
         {
-          path: 'report',
+          path: "report",
           children: [
             {
-              path: 'GPSTrackerList',
+              path: "GPSTrackerList",
               lazy: async () => ({
-                Component: (await import('@/app/pages/Reports/AdminSupport/GPSTrackerList'))
-                  .default,
+                Component: (
+                  await import(
+                    "@/app/pages/Reports/AdminSupport/GPSTrackerList"
+                  )
+                ).default,
+              }),
+            },
+            {
+              path: "VehicleSoldList",
+              lazy: async () => ({
+                Component: (
+                  await import("@/app/pages/Reports/OrgEvent/VehicleSoldList")
+                ).default,
               }),
             },
           ],
@@ -55,9 +67,9 @@ const protectedRoutes: RouteObject = {
       Component: AppLayout,
       children: [
         {
-          path: 'settings',
+          path: "settings",
           lazy: async () => ({
-            Component: (await import('@/app/pages/settings/Layout')).default,
+            Component: (await import("@/app/pages/settings/Layout")).default,
           }),
           children: [
             {
@@ -65,15 +77,19 @@ const protectedRoutes: RouteObject = {
               element: <Navigate to="/settings/general" />,
             },
             {
-              path: 'general',
+              path: "general",
               lazy: async () => ({
-                Component: (await import('@/app/pages/settings/sections/General')).default,
+                Component: (
+                  await import("@/app/pages/settings/sections/General")
+                ).default,
               }),
             },
             {
-              path: 'appearance',
+              path: "appearance",
               lazy: async () => ({
-                Component: (await import('@/app/pages/settings/sections/Appearance')).default,
+                Component: (
+                  await import("@/app/pages/settings/sections/Appearance")
+                ).default,
               }),
             },
           ],

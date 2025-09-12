@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo } from "react";
 
 export interface HighlightChunk {
   text: string;
@@ -14,12 +14,14 @@ const escapeRegexp = (term: string): string =>
   term.replace(/[|\\{}()[\]^$+*?.-]/g, (char: string) => `\\${char}`);
 
 function buildRegex(query: string[]) {
-  const _query = query.filter((text) => text.length !== 0).map((text) => escapeRegexp(text.trim()));
+  const _query = query
+    .filter((text) => text.length !== 0)
+    .map((text) => escapeRegexp(text.trim()));
   if (!_query.length) {
     return null;
   }
 
-  return new RegExp(`(${_query.join('|')})`, 'ig');
+  return new RegExp(`(${_query.join("|")})`, "ig");
 }
 
 export function highlightWords({ text, query }: HighlightOptions): HighlightChunk[] {

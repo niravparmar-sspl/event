@@ -1,11 +1,16 @@
 // Import Dependencies
-import { Popover, PopoverButton, PopoverPanel, Transition } from '@headlessui/react';
-import { ViewColumnsIcon } from '@heroicons/react/24/outline';
-import { Fragment, ReactNode } from 'react';
+import {
+  Popover,
+  PopoverButton,
+  PopoverPanel,
+  Transition,
+} from "@headlessui/react";
+import { ViewColumnsIcon } from "@heroicons/react/24/outline";
+import { Fragment, ReactNode } from "react";
 
 // Local Imports
-import { Button, Checkbox } from '@/components/ui';
-import { Table } from '@tanstack/react-table';
+import { Button, Checkbox } from "@/components/ui";
+import { Table } from "@tanstack/react-table";
 
 // ----------------------------------------------------------------------
 
@@ -20,7 +25,12 @@ export function TableColumnVisibility({
 }) {
   return (
     <Popover className="relative w-full">
-      <PopoverButton isIcon variant="flat" className="size-8 rounded-full" as={Button}>
+      <PopoverButton
+        isIcon
+        variant="flat"
+        className="size-8 rounded-full"
+        as={Button}
+      >
         <ViewColumnsIcon className="size-5" />
       </PopoverButton>
       <Transition
@@ -33,7 +43,7 @@ export function TableColumnVisibility({
         leaveTo="opacity-0 translate-y-2"
       >
         <PopoverPanel
-          anchor={{ to: 'bottom end', gap: 8 }}
+          anchor={{ to: "bottom end", gap: 8 }}
           className="ring-primary-500/50 dark:border-dark-500 dark:bg-dark-750 absolute z-100 w-60 rounded-md border border-gray-300 bg-white shadow-lg shadow-gray-200/50 outline-hidden focus-visible:ring-3 focus-visible:outline-hidden dark:shadow-none"
         >
           <div className="p-4">

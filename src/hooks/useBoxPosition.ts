@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from "react";
 
 interface BoxPosition {
   x: number;
@@ -26,15 +26,15 @@ export function useBoxPosition<T extends HTMLElement = HTMLElement>() {
     }
 
     // Add scroll and window resize listeners
-    window.addEventListener('scroll', updatePosition);
-    window.addEventListener('resize', updatePosition);
+    window.addEventListener("scroll", updatePosition);
+    window.addEventListener("resize", updatePosition);
 
     return () => {
       if (currentElement) {
         resizeObserver.unobserve(currentElement);
       }
-      window.removeEventListener('scroll', updatePosition);
-      window.removeEventListener('resize', updatePosition);
+      window.removeEventListener("scroll", updatePosition);
+      window.removeEventListener("resize", updatePosition);
     };
   }, []);
 

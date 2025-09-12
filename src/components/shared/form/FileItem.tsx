@@ -1,15 +1,20 @@
 // Import Dependencies
-import { TrashIcon } from '@heroicons/react/24/outline';
-import { DocumentTextIcon, FilmIcon, MusicalNoteIcon, PhotoIcon } from '@heroicons/react/24/solid';
-import { ComponentType } from 'react';
+import { TrashIcon } from "@heroicons/react/24/outline";
+import {
+  DocumentTextIcon,
+  FilmIcon,
+  MusicalNoteIcon,
+  PhotoIcon,
+} from "@heroicons/react/24/solid";
+import { ComponentType } from "react";
 
 // Local Imports
-import { Button } from '@/components/ui';
-import { formatBytes } from '@/utils/formatByte';
+import { Button } from "@/components/ui";
+import { formatBytes } from "@/utils/formatByte";
 
 // ----------------------------------------------------------------------
 
-export type MediaType = 'image' | 'video' | 'audio' | 'document';
+export type MediaType = "image" | "video" | "audio" | "document";
 
 interface FileItemProps {
   file: File;
@@ -56,10 +61,16 @@ export function FileItem({ file, handleRemove, className = '' }: FileItemProps) 
         </div>
         <div className="min-w-0">
           <p className="truncate text-gray-800 dark:text-dark-100">{name}</p>
-          <p className="mt-1 text-xs text-gray-400 dark:text-dark-300">{formatBytes(size)}</p>
+          <p className="mt-1 text-xs text-gray-400 dark:text-dark-300">
+            {formatBytes(size)}
+          </p>
         </div>
       </div>
-      <Button onClick={handleRemove} variant="flat" className="-mr-1 size-7 shrink-0 p-0">
+      <Button
+        onClick={handleRemove}
+        variant="flat"
+        className="-mr-1 size-7 shrink-0 p-0"
+      >
         <TrashIcon className="size-4.5" />
       </Button>
     </div>

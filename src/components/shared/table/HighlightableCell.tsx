@@ -1,9 +1,9 @@
 // Import Dependencies
-import { Getter, Table } from '@tanstack/react-table';
+import { Getter, Table } from "@tanstack/react-table";
 
 // Local Imports
-import { ensureString } from '@/utils/ensureString';
-import { Highlight } from '../Highlight';
+import { ensureString } from "@/utils/ensureString";
+import { Highlight } from "../Highlight";
 
 // ----------------------------------------------------------------------
 

@@ -1,8 +1,8 @@
 // Import Dependencies
-import { useNProgress } from '@tanem/react-nprogress';
+import { useNProgress } from "@tanem/react-nprogress";
 
 // Local Imports
-import { useThemeContext } from '@/app/contexts/theme/context';
+import { useThemeContext } from "@/app/contexts/theme/context";
 
 // ----------------------------------------------------------------------
 
@@ -38,7 +38,7 @@ function NProgress({ isAnimating }: NProgressProps) {
               boxShadow: `0 0 10px ${
                 isDark ? primary[500] : primary[600]
               }, 0 0 5px ${isDark ? primary[500] : primary[600]}`,
-              transform: 'rotate(3deg) translate(0px, -4px)',
+              transform: "rotate(3deg) translate(0px, -4px)",
               width: 100,
             }}
           />
@@ -48,6 +48,6 @@ function NProgress({ isAnimating }: NProgressProps) {
   );
 }
 
-NProgress.displayName = 'NProgress';
+NProgress.displayName = "NProgress";
 
 export { NProgress };

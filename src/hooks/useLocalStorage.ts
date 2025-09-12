@@ -1,11 +1,11 @@
-import { useCallback, useEffect, useState } from 'react';
-import type { Dispatch, SetStateAction } from 'react';
+import { useCallback, useEffect, useState } from "react";
+import type { Dispatch, SetStateAction } from "react";
 
-import { useEventCallback, useEventListener } from './index';
+import { useEventCallback, useEventListener } from "./index";
 
 declare global {
   interface WindowEventMap {
-    'local-storage': CustomEvent;
+    "local-storage": CustomEvent;
   }
 }
 
@@ -15,12 +15,12 @@ type UseLocalStorageOptions<T> = {
   initializeWithValue?: boolean;
 };
 
-const IS_SERVER = typeof window === 'undefined';
+const IS_SERVER = typeof window === "undefined";
 
 export function useLocalStorage<T>(
   key: string,
   initialValue: T | (() => T),
-  options: UseLocalStorageOptions<T> = {},
+  options: UseLocalStorageOptions<T> = {}
 ): [T, Dispatch<SetStateAction<T>>, () => void] {
   const { initializeWithValue = true } = options;
 
@@ -32,7 +32,7 @@ export function useLocalStorage<T>(
 
       return JSON.stringify(value);
     },
-    [options],
+    [options]
   );
 
   const deserializer = useCallback<(value: string) => T>(
@@ -41,29 +41,31 @@ export function useLocalStorage<T>(
         return options.deserializer(value);
       }
       // Support 'undefined' as a value
-      if (value === 'undefined') {
+      if (value === "undefined") {
         return undefined as unknown as T;
       }
 
-      const defaultValue = initialValue instanceof Function ? initialValue() : initialValue;
+      const defaultValue =
+        initialValue instanceof Function ? initialValue() : initialValue;
 
       let parsed: unknown;
       try {
         parsed = JSON.parse(value);
       } catch (error) {
-        console.error('Error parsing JSON:', error);
+        console.error("Error parsing JSON:", error);
         return defaultValue; // Return initialValue if parsing fails
       }
 
       return parsed as T;
     },
-    [options, initialValue],
+    [options, initialValue]
   );
 
   // Get from local storage then
   // parse stored json or return initialValue
   const readValue = useCallback((): T => {
-    const initialValueToUse = initialValue instanceof Function ? initialValue() : initialValue;
+    const initialValueToUse =
+      initialValue instanceof Function ? initialValue() : initialValue;
 
     // Prevent build error "window is undefined" but keep working
     if (IS_SERVER) {
@@ -93,7 +95,7 @@ export function useLocalStorage<T>(
     // Prevent build error "window is undefined" but keeps working
     if (IS_SERVER) {
       console.warn(
-        `Tried setting localStorage key “${key}” even though environment is not a client`,
+        `Tried setting localStorage key “${key}” even though environment is not a client`
       );
     }
 
@@ -108,7 +110,7 @@ export function useLocalStorage<T>(
       setStoredValue(newValue);
 
       // We dispatch a custom event so every similar useLocalStorage hook is notified
-      window.dispatchEvent(new StorageEvent('local-storage', { key }));
+      window.dispatchEvent(new StorageEvent("local-storage", { key }));
     } catch (error) {
       console.warn(`Error setting localStorage key “${key}”:`, error);
     }
@@ -118,11 +120,12 @@ export function useLocalStorage<T>(
     // Prevent build error "window is undefined" but keeps working
     if (IS_SERVER) {
       console.warn(
-        `Tried removing localStorage key “${key}” even though environment is not a client`,
+        `Tried removing localStorage key “${key}” even though environment is not a client`
       );
     }
 
-    const defaultValue = initialValue instanceof Function ? initialValue() : initialValue;
+    const defaultValue =
+      initialValue instanceof Function ? initialValue() : initialValue;
 
     // Remove the key from local storage
     window.localStorage.removeItem(key);
@@ -131,7 +134,7 @@ export function useLocalStorage<T>(
     setStoredValue(defaultValue);
 
     // We dispatch a custom event so every similar useLocalStorage hook is notified
-    window.dispatchEvent(new StorageEvent('local-storage', { key }));
+    window.dispatchEvent(new StorageEvent("local-storage", { key }));
   });
 
   useEffect(() => {
@@ -146,15 +149,15 @@ export function useLocalStorage<T>(
       }
       setStoredValue(readValue());
     },
-    [key, readValue],
+    [key, readValue]
   );
 
   // this only works for other documents, not the current one
-  useEventListener('storage', handleStorageChange);
+  useEventListener("storage", handleStorageChange);
 
   // this is a custom event, triggered in writeValueToLocalStorage
   // See: useLocalStorage()
-  useEventListener('local-storage', handleStorageChange);
+  useEventListener("local-storage", handleStorageChange);
 
   return [storedValue, setValue, removeValue];
 }

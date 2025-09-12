@@ -1,7 +1,7 @@
-import { useRef, useState } from 'react';
+import { useRef, useState } from "react";
 
-import type { DebouncedState } from './useDebounceCallback';
-import { useDebounceCallback } from './useDebounceCallback';
+import type { DebouncedState } from "./useDebounceCallback";
+import { useDebounceCallback } from "./useDebounceCallback";
 
 type UseDebounceValueOptions<T> = {
   leading?: boolean;
@@ -13,14 +13,21 @@ type UseDebounceValueOptions<T> = {
 export function useDebounceValue<T>(
   initialValue: T | (() => T),
   delay: number,
-  options?: UseDebounceValueOptions<T>,
+  options?: UseDebounceValueOptions<T>
 ): [T, DebouncedState<(value: T) => void>] {
   const eq = options?.equalityFn ?? ((left: T, right: T) => left === right);
-  const unwrappedInitialValue = initialValue instanceof Function ? initialValue() : initialValue;
-  const [debouncedValue, setDebouncedValue] = useState<T>(unwrappedInitialValue);
+  const unwrappedInitialValue =
+    initialValue instanceof Function ? initialValue() : initialValue;
+  const [debouncedValue, setDebouncedValue] = useState<T>(
+    unwrappedInitialValue
+  );
   const previousValueRef = useRef<T | undefined>(unwrappedInitialValue);
 
-  const updateDebouncedValue = useDebounceCallback(setDebouncedValue, delay, options);
+  const updateDebouncedValue = useDebounceCallback(
+    setDebouncedValue,
+    delay,
+    options
+  );
 
   // Update the debounced value if the initial value changes
   if (!eq(previousValueRef.current as T, unwrappedInitialValue)) {

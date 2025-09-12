@@ -1,12 +1,12 @@
 // Import Dependencies
-import { DocumentDuplicateIcon } from '@heroicons/react/20/solid';
-import { Getter, Table } from '@tanstack/react-table';
+import { DocumentDuplicateIcon } from "@heroicons/react/20/solid";
+import { Getter, Table } from "@tanstack/react-table";
 
 // Local Imports
-import { Button } from '@/components/ui';
-import { useClipboard } from '@/hooks';
-import { ensureString } from '@/utils/ensureString';
-import { Highlight } from '../Highlight';
+import { Button } from "@/components/ui";
+import { useClipboard } from "@/hooks";
+import { ensureString } from "@/utils/ensureString";
+import { Highlight } from "../Highlight";
 
 // ----------------------------------------------------------------------
 
@@ -25,11 +25,13 @@ export function CopyableCell({
 
   return (
     <div className="flex space-x-1">
-      <span>{highlight ? <Highlight query={query}>{val}</Highlight> : val}</span>
+      <span>
+        {highlight ? <Highlight query={query}>{val}</Highlight> : val}
+      </span>
 
       <Button
         data-tooltip
-        data-tooltip-content={copied ? 'Copied' : 'Copy'}
+        data-tooltip-content={copied ? "Copied" : "Copy"}
         onClick={() => copy(val)}
         isIcon
         variant="flat"

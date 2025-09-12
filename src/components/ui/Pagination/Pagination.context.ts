@@ -15,5 +15,5 @@ export interface PaginationContextType {
 }
 
 export const [PaginationProvider, usePaginationContext] = createSafeContext<PaginationContextType>(
-  'Pagination component was not found in tree',
+  'Pagination component was not found in tree'
 );

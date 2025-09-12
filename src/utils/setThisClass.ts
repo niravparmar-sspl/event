@@ -1,11 +1,11 @@
 // Define the colors object with literal types.
 const colors = {
-  primary: 'this:primary',
-  secondary: 'this:secondary',
-  info: 'this:info',
-  success: 'this:success',
-  warning: 'this:warning',
-  error: 'this:error',
+  primary: "this:primary",
+  secondary: "this:secondary",
+  info: "this:info",
+  success: "this:success",
+  warning: "this:warning",
+  error: "this:error",
 } as const;
 
 // Derive a union type of the keys.

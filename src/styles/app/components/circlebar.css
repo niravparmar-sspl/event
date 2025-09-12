@@ -3,11 +3,13 @@
 }
 
 .circlebar-active-path {
-  animation: circlebar-active 2s var(--ease-elastic) infinite;
+  animation: circlebar-active 2s var(--ease-elastic)
+    infinite;
 }
 
 .circlebar-indeterminate-wrapper {
-  animation: 2s linear 0s infinite normal none running circlebar-indeterminate-wrapper;
+  animation: 2s linear 0s infinite normal none running
+    circlebar-indeterminate-wrapper;
 }
 
 .circlebar-indeterminate {

@@ -1,5 +1,5 @@
 // Import Dependencies
-import { type Table } from '@tanstack/react-table';
+import { type Table } from "@tanstack/react-table";
 
 // Local Imports
 import {
@@ -8,8 +8,8 @@ import {
   PaginationNext,
   PaginationPrevious,
   Select,
-} from '@/components/ui';
-import { useBreakpointsContext } from '@/app/contexts/breakpoint/context';
+} from "@/components/ui";
+import { useBreakpointsContext } from "@/app/contexts/breakpoint/context";
 
 // ----------------------------------------------------------------------
 
@@ -28,8 +28,8 @@ export function PaginationSection({ table }: { table: Table<any> }) {
             table.setPageSize(Number(e.target.value));
           }}
           classNames={{
-            root: 'w-fit',
-            select: 'h-7 rounded-full py-1 text-xs ltr:pr-7! rtl:pl-7!',
+            root: "w-fit",
+            select: "h-7 rounded-full py-1 text-xs ltr:pr-7! rtl:pl-7!",
           }}
         />
         <span>entries</span>
@@ -48,8 +48,9 @@ export function PaginationSection({ table }: { table: Table<any> }) {
         </Pagination>
       </div>
       <div className="text-xs-plus truncate">
-        {paginationState.pageIndex * paginationState.pageSize + 1} -{' '}
-        {table.getRowModel().rows.length} of {table.getCoreRowModel().rows.length} entries
+        {paginationState.pageIndex * paginationState.pageSize + 1} -{" "}
+        {table.getRowModel().rows.length} of{" "}
+        {table.getCoreRowModel().rows.length} entries
       </div>
     </div>
   );

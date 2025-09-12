@@ -1,9 +1,9 @@
 // Import Dependencies
-import { ElementType, HTMLAttributes, ReactNode, RefObject } from 'react';
-import clsx from 'clsx';
+import { ElementType, HTMLAttributes, ReactNode, RefObject } from "react";
+import clsx from "clsx";
 
 // Types
-type SwapValue = 'on' | 'off';
+type SwapValue = "on" | "off";
 
 export interface SwapComponentProps extends HTMLAttributes<HTMLElement> {
   component?: ElementType;
@@ -17,7 +17,7 @@ function createSwapComponent({ currentVal }: { currentVal: SwapValue }) {
   const Component = ({
     children,
     className,
-    component: CustomComponent = 'div',
+    component: CustomComponent = "div",
     ref,
     ...rest
   }: SwapComponentProps & { [key: string]: any }) => {
@@ -26,7 +26,7 @@ function createSwapComponent({ currentVal }: { currentVal: SwapValue }) {
         {...{ [`data-swap-${currentVal}`]: true }}
         ref={ref}
         className={clsx(
-          'z-10 col-start-1 row-start-1 fill-current transition-[transform,opacity] duration-300 ease-out',
+          "z-10 col-start-1 row-start-1 fill-current transition-[transform,opacity] duration-300 ease-out",
           `swap-${currentVal}`,
           className,
         )}
@@ -42,5 +42,5 @@ function createSwapComponent({ currentVal }: { currentVal: SwapValue }) {
   return Component;
 }
 
-export const SwapOn = createSwapComponent({ currentVal: 'on' });
-export const SwapOff = createSwapComponent({ currentVal: 'off' });
+export const SwapOn = createSwapComponent({ currentVal: "on" });
+export const SwapOff = createSwapComponent({ currentVal: "off" });

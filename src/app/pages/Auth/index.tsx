@@ -1,15 +1,15 @@
 // Import Dependencies
-import { Link } from 'react-router';
-import { EnvelopeIcon, LockClosedIcon } from '@heroicons/react/24/outline';
-import { yupResolver } from '@hookform/resolvers/yup';
-import { useForm } from 'react-hook-form';
+import { Link } from "react-router";
+import { EnvelopeIcon, LockClosedIcon } from "@heroicons/react/24/outline";
+import { yupResolver } from "@hookform/resolvers/yup";
+import { useForm } from "react-hook-form";
 
 // Local Imports
-import Logo from '@/assets/appLogo.svg?react';
-import { Button, Card, Checkbox, Input, InputErrorMsg } from '@/components/ui';
-import { useAuthContext } from '@/app/contexts/auth/context';
-import { AuthFormValues, schema } from './schema';
-import { Page } from '@/components/shared/Page';
+import Logo from "@/assets/appLogo.svg?react";
+import { Button, Card, Checkbox, Input, InputErrorMsg } from "@/components/ui";
+import { useAuthContext } from "@/app/contexts/auth/context";
+import { AuthFormValues, schema } from "./schema";
+import { Page } from "@/components/shared/Page";
 
 // ----------------------------------------------------------------------
 
@@ -22,8 +22,8 @@ export default function SignIn() {
   } = useForm({
     resolver: yupResolver(schema),
     defaultValues: {
-      username: 'username',
-      password: 'password',
+      username: "username",
+      password: "password",
     },
   });
 
@@ -44,7 +44,9 @@ export default function SignIn() {
               <h2 className="text-2xl font-semibold text-gray-600 dark:text-dark-100">
                 Welcome Back
               </h2>
-              <p className="text-gray-400 dark:text-dark-300">Please sign in to continue</p>
+              <p className="text-gray-400 dark:text-dark-300">
+                Please sign in to continue
+              </p>
             </div>
           </div>
           <Card className="mt-5 rounded-lg p-5 lg:p-7">
@@ -59,7 +61,7 @@ export default function SignIn() {
                       strokeWidth="1"
                     />
                   }
-                  {...register('username')}
+                  {...register("username")}
                   error={errors?.username?.message}
                 />
                 <Input
@@ -72,19 +74,21 @@ export default function SignIn() {
                       strokeWidth="1"
                     />
                   }
-                  {...register('password')}
+                  {...register("password")}
                   error={errors?.password?.message}
                 />
               </div>
 
               <div className="mt-2">
-                <InputErrorMsg when={(errorMessage && errorMessage !== '') as boolean}>
+                <InputErrorMsg
+                  when={(errorMessage && errorMessage !== "") as boolean}
+                >
                   {errorMessage}
                 </InputErrorMsg>
               </div>
 
               <div className="mt-4 flex items-center justify-between space-x-2">
-                <Checkbox label="Remember me" />
+                <Checkbox label="Remember me"/>
                 <a
                   href="##"
                   className="text-xs text-gray-400 transition-colors hover:text-gray-800 focus:text-gray-800 dark:text-dark-300 dark:hover:text-dark-100 dark:focus:text-dark-100"
@@ -99,7 +103,7 @@ export default function SignIn() {
             </form>
             <div className="mt-4 text-center text-xs-plus">
               <p className="line-clamp-1">
-                <span>Dont have Account?</span>{' '}
+                <span>Dont have Account?</span>{" "}
                 <Link
                   className="text-primary-600 transition-colors hover:text-primary-800 dark:text-primary-400 dark:hover:text-primary-600"
                   to="/pages/sign-up-v1"
@@ -115,11 +119,19 @@ export default function SignIn() {
             </div>
             <div className="flex gap-4">
               <Button className="h-10 flex-1 gap-3" variant="outlined">
-                <img className="size-5.5" src="/images/logos/google.svg" alt="logo" />
+                <img
+                  className="size-5.5"
+                  src="/images/logos/google.svg"
+                  alt="logo"
+                />
                 <span>Google</span>
               </Button>
               <Button className="h-10 flex-1 gap-3" variant="outlined">
-                <img className="size-5.5" src="/images/logos/github.svg" alt="logo" />
+                <img
+                  className="size-5.5"
+                  src="/images/logos/github.svg"
+                  alt="logo"
+                />
                 <span>Github</span>
               </Button>
             </div>

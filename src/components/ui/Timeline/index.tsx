@@ -7,5 +7,5 @@
  * @module Timeline
  */
 
-export { Timeline, type TimelineProps } from './Timeline';
-export { TimelineItem, type TimelineItemProps } from './TimelineItem';
+export { Timeline, type TimelineProps } from "./Timeline";
+export { TimelineItem, type TimelineItemProps } from "./TimelineItem";

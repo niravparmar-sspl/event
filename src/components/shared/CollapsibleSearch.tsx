@@ -1,15 +1,16 @@
 // Import Dependencies
-import { useRef, useEffect } from 'react';
-import { MagnifyingGlassIcon } from '@heroicons/react/24/outline';
-import clsx from 'clsx';
+import { useRef, useEffect } from "react";
+import { MagnifyingGlassIcon } from "@heroicons/react/24/outline";
+import clsx from "clsx";
 
 // Local Imports
-import { useDisclosure } from '@/hooks';
-import { Button, Input } from '@/components/ui';
+import { useDisclosure } from "@/hooks";
+import { Button, Input } from "@/components/ui";
 
 // ----------------------------------------------------------------------
 
-interface CollapsibleSearchProps extends React.InputHTMLAttributes<HTMLInputElement> {
+interface CollapsibleSearchProps
+  extends React.InputHTMLAttributes<HTMLInputElement> {
   defaultState?: boolean;
   className?: string;
   buttonProps?: object;
@@ -29,18 +30,18 @@ export function CollapsibleSearch({
   }, [isExpanded]);
 
   return (
-    <div className="flex items-center" {...{ 'data-collapsed': !isExpanded }}>
+    <div className="flex items-center" {...{ "data-collapsed": !isExpanded }}>
       <Input
         autoComplete="off"
         unstyled
         ref={inputRef}
         classNames={{
           root: clsx(
-            'text-end transition-[width] duration-100',
-            isExpanded ? 'w-32 lg:w-48' : 'w-0',
+            "text-end transition-[width] duration-100",
+            isExpanded ? "w-32 lg:w-48" : "w-0",
           ),
           input: clsx(
-            'dark:placeholder:text-dark-200 text-end placeholder:font-light placeholder:text-gray-600',
+            "dark:placeholder:text-dark-200 text-end placeholder:font-light placeholder:text-gray-600",
             className,
           ),
         }}

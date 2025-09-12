@@ -1,4 +1,4 @@
-import { createSafeContext } from '@/utils/createSafeContext';
+import { createSafeContext } from "@/utils/createSafeContext";
 
 import {
   CardSkin,
@@ -10,7 +10,7 @@ import {
   ThemeConfig,
   ThemeLayout,
   ThemeMode,
-} from '@/configs/@types/theme';
+} from "@/configs/@types/theme";
 
 export interface ThemeContextValue extends ThemeConfig {
   isDark: boolean;
@@ -20,7 +20,7 @@ export interface ThemeContextValue extends ThemeConfig {
   setLightColorScheme: (val: LightColor) => void;
   setDarkColorScheme: (val: DarkColor) => void;
   setPrimaryColorScheme: (val: PrimaryColor) => void;
-  setNotificationPosition: (val: Notification['position']) => void;
+  setNotificationPosition: (val: Notification["position"]) => void;
   setNotificationExpand: (val: boolean) => void;
   setNotificationMaxCount: (val: number) => void;
   setCardSkin: (val: CardSkin) => void;
@@ -28,6 +28,7 @@ export interface ThemeContextValue extends ThemeConfig {
   resetTheme: () => void;
 }
 
-export const [ThemeContext, useThemeContext] = createSafeContext<ThemeContextValue>(
-  'useThemeContext must be used within ThemeProvider',
-);
+export const [ThemeContext, useThemeContext] =
+  createSafeContext<ThemeContextValue>(
+    "useThemeContext must be used within ThemeProvider"
+  );

@@ -1,16 +1,21 @@
 // Import Dependencies
-import React from 'react';
-import { Popover, PopoverButton, PopoverPanel, Transition } from '@headlessui/react';
+import React from "react";
+import {
+  Popover,
+  PopoverButton,
+  PopoverPanel,
+  Transition,
+} from "@headlessui/react";
 import {
   ArrowLeftStartOnRectangleIcon,
   ChatBubbleLeftIcon,
   Cog6ToothIcon,
-} from '@heroicons/react/24/outline';
-import { TbCoins, TbUser, TbUsersGroup } from 'react-icons/tb';
-import { Link } from 'react-router';
+} from "@heroicons/react/24/outline";
+import { TbCoins, TbUser, TbUsersGroup } from "react-icons/tb";
+import { Link } from "react-router";
 
 // Local Imports
-import { Avatar, AvatarDot, type AvatarProps, Button } from '@/components/ui';
+import { Avatar, AvatarDot, type AvatarProps, Button } from "@/components/ui";
 
 // ----------------------------------------------------------------------
 
@@ -20,49 +25,49 @@ interface LinkItem {
   description: string;
   to: string;
   Icon: React.ComponentType<React.SVGProps<SVGSVGElement>>;
-  color: AvatarProps['initialColor'];
+  color: AvatarProps["initialColor"];
 }
 
 const links: LinkItem[] = [
   {
-    id: '1',
-    title: 'Profile',
-    description: 'Your profile Setting',
-    to: '/settings/general',
+    id: "1",
+    title: "Profile",
+    description: "Your profile Setting",
+    to: "/settings/general",
     Icon: TbUser,
-    color: 'warning',
+    color: "warning",
   },
   {
-    id: '2',
-    title: 'Messages',
-    description: 'Your messages and tasks',
-    to: '/apps/chat',
+    id: "2",
+    title: "Messages",
+    description: "Your messages and tasks",
+    to: "/apps/chat",
     Icon: ChatBubbleLeftIcon,
-    color: 'info',
+    color: "info",
   },
   {
-    id: '3',
-    title: 'Team',
-    description: 'Your team members',
-    to: '#',
+    id: "3",
+    title: "Team",
+    description: "Your team members",
+    to: "#",
     Icon: TbUsersGroup,
-    color: 'secondary',
+    color: "secondary",
   },
   {
-    id: '4',
-    title: 'Billing',
-    description: 'Your billing information',
-    to: '/settings/billing',
+    id: "4",
+    title: "Billing",
+    description: "Your billing information",
+    to: "/settings/billing",
     Icon: TbCoins,
-    color: 'error',
+    color: "error",
   },
   {
-    id: '5',
-    title: 'Settings',
-    description: 'Webapp settings',
-    to: '/settings/appearance',
+    id: "5",
+    title: "Settings",
+    description: "Webapp settings",
+    to: "/settings/appearance",
     Icon: Cog6ToothIcon,
-    color: 'success',
+    color: "success",
   },
 ];
 
@@ -74,7 +79,12 @@ export function Profile() {
         size={9}
         role="button"
         src="/images/200x200.png"
-        indicator={<AvatarDot color="success" className="-m-0.5 size-3 ltr:right-0 rtl:left-0" />}
+        indicator={
+          <AvatarDot
+            color="success"
+            className="-m-0.5 size-3 ltr:right-0 rtl:left-0"
+          />
+        }
         className="cursor-pointer"
       />
       <Transition
@@ -86,7 +96,7 @@ export function Profile() {
         leaveTo="translate-y-2 opacity-0"
       >
         <PopoverPanel
-          anchor={{ to: 'bottom end', gap: 12 }}
+          anchor={{ to: "bottom end", gap: 12 }}
           className="border-gray-150 shadow-soft dark:border-dark-600 dark:bg-dark-700 z-70 flex w-64 flex-col rounded-lg border bg-white transition dark:shadow-none"
         >
           {({ close }: { close: () => void }) => (
@@ -117,7 +127,7 @@ export function Profile() {
                     <Avatar
                       size={8}
                       initialColor={link.color}
-                      classNames={{ display: 'rounded-lg' }}
+                      classNames={{ display: "rounded-lg" }}
                     >
                       <link.Icon className="size-4.5" />
                     </Avatar>

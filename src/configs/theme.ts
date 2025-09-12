@@ -1,16 +1,21 @@
-import { colors } from '@/constants/colors';
-import { DarkColor, LightColor, PrimaryColor, ThemeConfig } from './@types/theme';
+import { colors } from "@/constants/colors";
+import {
+  DarkColor,
+  LightColor,
+  PrimaryColor,
+  ThemeConfig,
+} from "./@types/theme";
 
-const DEFAULT_DARK_COLOR: DarkColor = 'cinder';
-const DEFAULT_LIGHT_COLOR: LightColor = 'slate';
-const DEFAULT_PRIMARY_COLOR: PrimaryColor = 'blue';
+const DEFAULT_DARK_COLOR: DarkColor = "cinder";
+const DEFAULT_LIGHT_COLOR: LightColor = "slate";
+const DEFAULT_PRIMARY_COLOR: PrimaryColor = "blue";
 
 // Default theme configuration
 export const defaultTheme: ThemeConfig = {
-  themeMode: 'system',
+  themeMode: "system",
   isMonochrome: false,
-  themeLayout: 'main-layout',
-  cardSkin: 'bordered',
+  themeLayout: "main-layout",
+  cardSkin: "bordered",
 
   darkColorScheme: {
     name: DEFAULT_DARK_COLOR,
@@ -29,7 +34,7 @@ export const defaultTheme: ThemeConfig = {
 
   notification: {
     isExpanded: false,
-    position: 'bottom-right',
+    position: "bottom-right",
     visibleToasts: 4,
   },
 };

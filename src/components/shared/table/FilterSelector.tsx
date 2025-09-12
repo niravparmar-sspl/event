@@ -1,16 +1,21 @@
 // Import Dependencies
-import { FunnelIcon, MagnifyingGlassIcon } from '@heroicons/react/24/outline';
-import clsx from 'clsx';
-import { useEffect, useRef } from 'react';
-import { Combobox, ComboboxInput, ComboboxOption, ComboboxOptions } from '@headlessui/react';
-import { Table } from '@tanstack/react-table';
-import invariant from 'tiny-invariant';
+import { FunnelIcon, MagnifyingGlassIcon } from "@heroicons/react/24/outline";
+import clsx from "clsx";
+import { useEffect, useRef } from "react";
+import {
+  Combobox,
+  ComboboxInput,
+  ComboboxOption,
+  ComboboxOptions,
+} from "@headlessui/react";
+import { Table } from "@tanstack/react-table";
+import invariant from "tiny-invariant";
 
 // Local Imports
-import { Badge, Button, Checkbox, Input } from '@/components/ui';
-import { useBreakpointsContext } from '@/app/contexts/breakpoint/context';
-import { useFuse } from '@/hooks';
-import { ResponsiveFilter } from './ResponsiveFilter';
+import { Badge, Button, Checkbox, Input } from "@/components/ui";
+import { useBreakpointsContext } from "@/app/contexts/breakpoint/context";
+import { useFuse } from "@/hooks";
+import { ResponsiveFilter } from "./ResponsiveFilter";
 
 // ----------------------------------------------------------------------
 
@@ -19,7 +24,13 @@ export interface FilterOption {
   label: string;
 }
 
-export function FilterSelector({ table, options }: { table: Table<any>; options: FilterOption[] }) {
+export function FilterSelector({
+  table,
+  options,
+}: {
+  table: Table<any>;
+  options: FilterOption[];
+}) {
   const selectedFiltersLength = table?.getState()?.toolbarFilters?.length ?? 0;
 
   return (
@@ -48,20 +59,26 @@ export function FilterSelector({ table, options }: { table: Table<any>; options:
   );
 }
 
-function Content({ table, options }: { table: Table<any>; options: FilterOption[] }) {
+function Content({
+  table,
+  options,
+}: {
+  table: Table<any>;
+  options: FilterOption[];
+}) {
   const selectedValues = table?.getState()?.toolbarFilters || [];
   const inputRef = useRef<HTMLInputElement>(null);
   const { smAndUp } = useBreakpointsContext();
   const setToolbarFilters = table?.options?.meta?.setToolbarFilters;
 
-  invariant(setToolbarFilters, 'setToolbarFilters is required');
+  invariant(setToolbarFilters, "setToolbarFilters is required");
 
   const {
     result: filteredItems,
     query,
     setQuery,
   } = useFuse(options, {
-    keys: ['label'],
+    keys: ["label"],
     threshold: 0.2,
     matchAllOnEmptyQuery: true,
   });
@@ -77,7 +94,9 @@ function Content({ table, options }: { table: Table<any>; options: FilterOption[
 
   return (
     <Combobox
-      value={selectedValues.map((value) => options.find((obj) => obj.value === value))}
+      value={selectedValues.map((value) =>
+        options.find((obj) => obj.value === value),
+      )}
       onChange={handleChange}
       as="div"
       multiple
@@ -96,8 +115,11 @@ function Content({ table, options }: { table: Table<any>; options: FilterOption[
           />
         </div>
 
-        <ComboboxOptions static className="max-h-72 w-full overflow-y-auto py-1 outline-hidden">
-          {filteredItems.length === 0 && query !== '' ? (
+        <ComboboxOptions
+          static
+          className="max-h-72 w-full overflow-y-auto py-1 outline-hidden"
+        >
+          {filteredItems.length === 0 && query !== "" ? (
             <div className="dark:text-dark-100 relative cursor-default px-2.5 py-2 text-gray-800 select-none">
               Nothing found for {query}
             </div>
@@ -107,8 +129,8 @@ function Content({ table, options }: { table: Table<any>; options: FilterOption[
                 key={refIndex}
                 className={({ focus }) =>
                   clsx(
-                    'dark:text-dark-100 relative cursor-pointer px-2.5 py-2 text-gray-800 outline-hidden transition-colors select-none',
-                    focus && 'dark:bg-dark-600 bg-gray-100',
+                    "dark:text-dark-100 relative cursor-pointer px-2.5 py-2 text-gray-800 outline-hidden transition-colors select-none",
+                    focus && "dark:bg-dark-600 bg-gray-100",
                   )
                 }
                 value={item}
@@ -118,7 +140,9 @@ function Content({ table, options }: { table: Table<any>; options: FilterOption[
                     <div className="flex min-w-0 items-center space-x-2">
                       <Checkbox checked={selected} readOnly />
 
-                      <span className="text-xs-plus block truncate">{item.label}</span>
+                      <span className="text-xs-plus block truncate">
+                        {item.label}
+                      </span>
                     </div>
                   </div>
                 )}
@@ -127,7 +151,10 @@ function Content({ table, options }: { table: Table<any>; options: FilterOption[
           )}
         </ComboboxOptions>
         {selectedValues?.length > 0 && (
-          <Button onClick={() => setToolbarFilters([])} className="w-full rounded-none">
+          <Button
+            onClick={() => setToolbarFilters([])}
+            className="w-full rounded-none"
+          >
             Clear Filter
           </Button>
         )}

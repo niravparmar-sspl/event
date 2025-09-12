@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useRef } from 'react';
-import debounce from 'lodash/debounce';
+import { useEffect, useMemo, useRef } from "react";
+import debounce from "lodash/debounce";
 
-import { useUnmount } from './useUnmount';
+import { useUnmount } from "./useUnmount";
 
 type DebounceOptions = {
   leading?: boolean;
@@ -23,7 +23,7 @@ export type DebouncedState<T extends (...args: any) => ReturnType<T>> = ((
 export function useDebounceCallback<T extends (...args: any) => ReturnType<T>>(
   func: T,
   delay = 500,
-  options?: DebounceOptions,
+  options?: DebounceOptions
 ): DebouncedState<T> {
   const debouncedFunc = useRef<ReturnType<typeof debounce> | null>(null);
 

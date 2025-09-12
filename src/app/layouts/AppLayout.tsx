@@ -1,11 +1,11 @@
 // Import Dependencies
-import { Outlet } from 'react-router';
-import { useLayoutEffect, useState } from 'react';
+import { Outlet } from "react-router";
+import { useLayoutEffect, useState } from "react";
 
 // Local Imports
-import { useSidebarContext } from '@/app/contexts/sidebar/context';
-import { useThemeContext } from '@/app/contexts/theme/context';
-import { useBreakpointsContext } from '@/app/contexts/breakpoint/context';
+import { useSidebarContext } from "@/app/contexts/sidebar/context";
+import { useThemeContext } from "@/app/contexts/theme/context";
+import { useBreakpointsContext } from "@/app/contexts/breakpoint/context";
 
 // ----------------------------------------------------------------------
 
@@ -24,11 +24,11 @@ export function AppLayout() {
 
   useLayoutEffect(() => {
     if (document?.body?.dataset) {
-      document.body.dataset.layout = 'main-layout';
+      document.body.dataset.layout = "main-layout";
 
       // Fix flicker layout
       queueMicrotask(() => {
-        document.body.dataset.layout = 'main-layout';
+        document.body.dataset.layout = "main-layout";
       });
 
       return () => {

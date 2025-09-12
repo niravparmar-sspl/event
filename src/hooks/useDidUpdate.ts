@@ -1,13 +1,16 @@
-import { DependencyList, EffectCallback, useEffect, useRef } from 'react';
+import { DependencyList, EffectCallback, useEffect, useRef } from "react";
 
-export function useDidUpdate(fn: EffectCallback, dependencies?: DependencyList) {
+export function useDidUpdate(
+  fn: EffectCallback,
+  dependencies?: DependencyList
+) {
   const mounted = useRef(false);
 
   useEffect(
     () => () => {
       mounted.current = false;
     },
-    [],
+    []
   );
 
   useEffect(() => {
@@ -17,6 +20,6 @@ export function useDidUpdate(fn: EffectCallback, dependencies?: DependencyList) 
 
     mounted.current = true;
     return undefined;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, dependencies);
 }

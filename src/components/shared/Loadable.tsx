@@ -1,11 +1,11 @@
 // Import Dependencies
-import { ComponentType, Suspense, LazyExoticComponent } from 'react';
+import { ComponentType, Suspense, LazyExoticComponent } from "react";
 
 // ----------------------------------------------------------------------
 
 function Loadable<T extends object>(
   Component: LazyExoticComponent<ComponentType<T>>,
-  Fallback?: ComponentType,
+  Fallback?: ComponentType
 ) {
   return function LoadableComponent(props: T) {
     return (

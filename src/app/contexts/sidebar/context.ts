@@ -1,4 +1,4 @@
-import { createSafeContext } from '@/utils/createSafeContext';
+import { createSafeContext } from "@/utils/createSafeContext";
 
 export interface SidebarContextValue {
   isExpanded: boolean;
@@ -7,6 +7,7 @@ export interface SidebarContextValue {
   close: () => void;
 }
 
-export const [SidebarContext, useSidebarContext] = createSafeContext<SidebarContextValue>(
-  'useSidebarContext must be used within SidebarProvider',
-);
+export const [SidebarContext, useSidebarContext] =
+  createSafeContext<SidebarContextValue>(
+    "useSidebarContext must be used within SidebarProvider"
+  );

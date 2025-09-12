@@ -9,14 +9,14 @@ import {
   PopoverPanelProps,
   Transition,
   TransitionChild,
-} from '@headlessui/react';
-import { QuestionMarkCircleIcon, XMarkIcon } from '@heroicons/react/24/outline';
-import { Fragment, ElementType, ReactNode } from 'react';
+} from "@headlessui/react";
+import { QuestionMarkCircleIcon, XMarkIcon } from "@heroicons/react/24/outline";
+import { Fragment, ElementType, ReactNode } from "react";
 
 // Local Imports
-import { Button } from '@/components/ui';
-import { useBreakpointsContext } from '@/app/contexts/breakpoint/context';
-import { useDisclosure, useDidUpdate } from '@/hooks';
+import { Button } from "@/components/ui";
+import { useBreakpointsContext } from "@/app/contexts/breakpoint/context";
+import { useDisclosure, useDidUpdate } from "@/hooks";
 
 // ----------------------------------------------------------------------
 
@@ -24,7 +24,7 @@ interface ContextualHelpProps {
   Icon?: ElementType;
   title?: string;
   content: ReactNode;
-  anchor?: PopoverPanelProps['anchor'];
+  anchor?: PopoverPanelProps["anchor"];
 }
 
 export function ContextualHelp(props: ContextualHelpProps) {
@@ -32,7 +32,7 @@ export function ContextualHelp(props: ContextualHelpProps) {
     Icon = QuestionMarkCircleIcon,
     title,
     content,
-    anchor = { to: 'bottom start', gap: 8 },
+    anchor = { to: "bottom start", gap: 8 },
   } = props;
 
   const { smAndDown, name } = useBreakpointsContext();
@@ -131,7 +131,9 @@ export function ContextualHelp(props: ContextualHelpProps) {
           anchor={anchor}
           className="pointer-events-auto z-100 w-80 rounded-md border border-gray-300 bg-white p-4 shadow-lg shadow-gray-200/50 outline-hidden ring-primary-500/50 focus-visible:outline-hidden focus-visible:ring-3 dark:border-dark-500 dark:bg-dark-750 dark:shadow-none"
         >
-          <h3 className="contextual-title text-base text-gray-800 dark:text-dark-100">{title}</h3>
+          <h3 className="contextual-title text-base text-gray-800 dark:text-dark-100">
+            {title}
+          </h3>
           {body}
         </PopoverPanel>
       </Transition>

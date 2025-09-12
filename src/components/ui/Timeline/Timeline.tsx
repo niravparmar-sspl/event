@@ -1,9 +1,9 @@
 // Import Dependencies
-import { CSSProperties, ReactNode } from 'react';
-import clsx from 'clsx';
+import { CSSProperties, ReactNode } from "react";
+import clsx from "clsx";
 
 // Local Imports
-import { TimelineContext, TimelineVariant } from './context';
+import { TimelineContext, TimelineVariant } from "./context";
 
 // ----------------------------------------------------------------------
 
@@ -34,9 +34,9 @@ export interface TimelineProps {
 const Timeline = (props: TimelineProps) => {
   const {
     className,
-    pointSize = '0.75rem',
-    lineWidth = '1px',
-    variant = 'filled',
+    pointSize = "0.75rem",
+    lineWidth = "1px",
+    variant = "filled",
     lineSpace,
     style,
     children,
@@ -45,12 +45,16 @@ const Timeline = (props: TimelineProps) => {
   return (
     <TimelineContext value={{ variant }}>
       <div
-        className={clsx('timeline flex flex-col', lineSpace && 'line-space', className)}
+        className={clsx(
+          "timeline flex flex-col",
+          lineSpace && "line-space",
+          className,
+        )}
         style={
           {
-            '--timeline-point-size': pointSize,
-            '--timeline-line-width': lineWidth,
-            '--timeline-line-space': lineSpace,
+            "--timeline-point-size": pointSize,
+            "--timeline-line-width": lineWidth,
+            "--timeline-line-space": lineSpace,
             ...style,
           } as CSSProperties
         }
@@ -61,6 +65,6 @@ const Timeline = (props: TimelineProps) => {
   );
 };
 
-Timeline.displayName = 'Timeline';
+Timeline.displayName = "Timeline";
 
 export { Timeline };

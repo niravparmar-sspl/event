@@ -3,7 +3,12 @@
 }
 
 .skeleton.animate-wave::before {
-  background-image: linear-gradient(90deg, transparent, var(--sk-color), transparent);
+  background-image: linear-gradient(
+    90deg,
+    transparent,
+    var(--sk-color),
+    transparent
+  );
   animation: skeleton-wave 1.5s var(--easing) infinite;
 }
 

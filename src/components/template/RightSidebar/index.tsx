@@ -1,11 +1,16 @@
 // Import Dependencies
-import { Dialog, DialogPanel, Transition, TransitionChild } from '@headlessui/react';
+import {
+  Dialog,
+  DialogPanel,
+  Transition,
+  TransitionChild,
+} from "@headlessui/react";
 
 // Local Imports
-import { Button, ScrollShadow } from '@/components/ui';
-import { useDisclosure } from '@/hooks';
-import VerticalSliderIcon from '@/assets/dualicons/vertical-slider.svg?react';
-import { Header } from './Header';
+import { Button, ScrollShadow } from "@/components/ui";
+import { useDisclosure } from "@/hooks";
+import VerticalSliderIcon from "@/assets/dualicons/vertical-slider.svg?react";
+import { Header } from "./Header";
 
 // ----------------------------------------------------------------------
 
@@ -14,7 +19,12 @@ export function RightSidebar() {
 
   return (
     <>
-      <Button onClick={open} variant="flat" isIcon className="relative size-9 rounded-full">
+      <Button
+        onClick={open}
+        variant="flat"
+        isIcon
+        className="relative size-9 rounded-full"
+      >
         <VerticalSliderIcon className="size-6" />
       </Button>
       <RightSidebarContent isOpen={isOpen} close={close} />
@@ -53,7 +63,10 @@ function RightSidebarContent({ isOpen, close }: RightSidebarContentProps) {
           className="dark:bg-dark-750 fixed inset-y-0 right-0 z-61 flex w-screen transform-gpu flex-col bg-white transition-transform duration-200 sm:inset-y-2 sm:mx-2 sm:w-80 sm:rounded-xl"
         >
           <Header close={close} />
-          <ScrollShadow size={4} className="hide-scrollbar overflow-y-auto overscroll-contain pb-5">
+          <ScrollShadow
+            size={4}
+            className="hide-scrollbar overflow-y-auto overscroll-contain pb-5"
+          >
             <div className="px-4 italic">Start magic form here</div>
           </ScrollShadow>
         </TransitionChild>

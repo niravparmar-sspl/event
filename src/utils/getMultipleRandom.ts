@@ -8,12 +8,12 @@
  */
 export function getMultipleRandom<T>(arr: T[], num: number): T[] {
   if (!Array.isArray(arr)) {
-    throw new Error('Input must be an array.');
+    throw new Error("Input must be an array.");
   }
 
   if (num < 0 || num > arr.length) {
     throw new Error(
-      'Number of elements to pick must be a non-negative number less than or equal to the length of the array.',
+      "Number of elements to pick must be a non-negative number less than or equal to the length of the array."
     );
   }
 

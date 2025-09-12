@@ -1,4 +1,4 @@
-const head: HTMLHeadElement = document.head || document.getElementsByTagName('head')[0];
+const head: HTMLHeadElement = document.head || document.getElementsByTagName("head")[0];
 
 /**
  * Inserts a style element into the document head.
@@ -42,7 +42,7 @@ export function injectStyles(tag: HTMLStyleElement, css: string): void {
  * @returns A newly created HTMLStyleElement with type "text/css".
  */
 export function makeStyleTag(): HTMLStyleElement {
-  const tag = document.createElement('style');
-  tag.type = 'text/css';
+  const tag = document.createElement("style");
+  tag.type = "text/css";
   return tag;
 }

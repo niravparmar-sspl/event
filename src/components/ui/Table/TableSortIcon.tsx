@@ -1,4 +1,4 @@
-import { SortDirection } from '@tanstack/react-table';
+import { SortDirection } from "@tanstack/react-table";
 
 const neutral = (
   <svg
@@ -34,5 +34,5 @@ const desc = (
 );
 
 export function TableSortIcon({ sorted }: { sorted: SortDirection | false }) {
-  return sorted === 'asc' ? asc : sorted === 'desc' ? desc : neutral;
+  return sorted === "asc" ? asc : sorted === "desc" ? desc : neutral;
 }

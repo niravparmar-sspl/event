@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef } from 'react';
+import { useCallback, useEffect, useMemo, useRef } from "react";
 
 export function useSkipper() {
   const shouldSkipRef = useRef<boolean | null>(true);
@@ -13,7 +13,10 @@ export function useSkipper() {
     shouldSkipRef.current = true;
   });
 
-  const result = useMemo(() => [Boolean(shouldSkip), skip] as const, [shouldSkip, skip]);
+  const result = useMemo(
+    () => [Boolean(shouldSkip), skip] as const,
+    [shouldSkip, skip]
+  );
 
   return result;
 }

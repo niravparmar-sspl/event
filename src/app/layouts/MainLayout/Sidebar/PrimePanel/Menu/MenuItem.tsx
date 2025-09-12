@@ -1,26 +1,26 @@
 // Import Dependencies
-import { NavLink, useRouteLoaderData } from 'react-router';
-import clsx from 'clsx';
-import { useTranslation } from 'react-i18next';
+import { NavLink, useRouteLoaderData } from "react-router";
+import clsx from "clsx";
+import { useTranslation } from "react-i18next";
 
 // Local Imports
-import { useBreakpointsContext } from '@/app/contexts/breakpoint/context';
-import { useSidebarContext } from '@/app/contexts/sidebar/context';
-import { Badge } from '@/components/ui';
-import { NavigationTree } from '@/@types/navigation';
-import { ColorType } from '@/constants/app';
+import { useBreakpointsContext } from "@/app/contexts/breakpoint/context";
+import { useSidebarContext } from "@/app/contexts/sidebar/context";
+import { Badge } from "@/components/ui";
+import { NavigationTree } from "@/@types/navigation";
+import { ColorType } from "@/constants/app";
 
 // ----------------------------------------------------------------------
 
-export function MenuItem({ data }: { data: NavigationTree }) {
+export function MenuItem({ data }: { data: NavigationTree  }) {
   const { path, transKey, id, title: defaultTitle } = data;
 
   const { t } = useTranslation();
   const { lgAndDown } = useBreakpointsContext();
   const { close } = useSidebarContext();
-  const title = t(transKey ?? '') || defaultTitle;
+  const title = t(transKey ?? "") || defaultTitle;
 
-  const info = useRouteLoaderData('root')?.[id]?.info as
+  const info = useRouteLoaderData("root")?.[id]?.info as
     | { val?: string; color?: ColorType }
     | undefined;
 
@@ -34,17 +34,17 @@ export function MenuItem({ data }: { data: NavigationTree }) {
       onClick={handleMenuItemClick}
       className={({ isActive }) =>
         clsx(
-          'outline-hidden transition-colors duration-300 ease-in-out',
+          "outline-hidden transition-colors duration-300 ease-in-out",
           isActive
-            ? 'font-medium text-primary-600 dark:text-primary-400'
-            : 'text-gray-600 hover:text-gray-900 dark:text-dark-200 dark:hover:text-dark-50',
+            ? "font-medium text-primary-600 dark:text-primary-400"
+            : "text-gray-600 hover:text-gray-900 dark:text-dark-200 dark:hover:text-dark-50",
         )
       }
     >
       {({ isActive }) => (
         <div
           data-menu-active={isActive}
-          style={{ height: '34px' }}
+          style={{ height: "34px" }}
           className="flex items-center justify-between text-xs-plus tracking-wide"
         >
           <span className="mr-1 truncate">{title}</span>

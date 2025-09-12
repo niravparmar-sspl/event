@@ -1,12 +1,12 @@
-import { MagnifyingGlassIcon, XMarkIcon } from '@heroicons/react/24/outline';
-import clsx from 'clsx';
-import { useState, ElementType, ReactElement } from 'react';
+import { MagnifyingGlassIcon, XMarkIcon } from "@heroicons/react/24/outline";
+import clsx from "clsx";
+import { useState, ElementType, ReactElement } from "react";
 
 // Local Imports
-import { Badge, Input } from '@/components/ui';
-import { ResponsiveFilter } from './ResponsiveFilter';
-import { useBreakpointsContext } from '@/app/contexts/breakpoint/context';
-import { Column } from '@tanstack/react-table';
+import { Badge, Input } from "@/components/ui";
+import { ResponsiveFilter } from "./ResponsiveFilter";
+import { useBreakpointsContext } from "@/app/contexts/breakpoint/context";
+import { Column } from "@tanstack/react-table";
 
 // ----------------------------------------------------------------------
 
@@ -28,12 +28,13 @@ export function TextboxFilter({
   placeholder,
   defaultValue,
   selectedValue,
-  inputType = 'text',
-  onChange,
+  inputType = "text",
+  onChange
 }: TextboxFilterProps) {
+  
   // Current filter state for this column
   const Value = column?.getFilterValue() as string;
-  const [textValue, setTextValue] = useState<string>(selectedValue || Value || '');
+  const [textValue, setTextValue] = useState<string>(selectedValue || Value || "");
 
   return (
     <ResponsiveFilter
@@ -47,11 +48,11 @@ export function TextboxFilter({
               <div className="h-full w-px bg-gray-300 dark:bg-dark-450" />
               <Badge className="gap-1">
                 <span className="max-w-20 truncate">{textValue}</span>
-                <XMarkIcon
-                  className="size-4 stroke-1 cursor-pointer text-gray-600 hover:text-gray-800 dark:hover:text-dark-200"
+                <XMarkIcon 
+                  className="size-4 stroke-1 cursor-pointer text-gray-600 hover:text-gray-800 dark:hover:text-dark-200" 
                   onClick={(e) => {
                     e.stopPropagation();
-                    setTextValue('');
+                    setTextValue("");
                     onChange?.(undefined);
                   }}
                 />
@@ -69,9 +70,9 @@ export function TextboxFilter({
           selectedValue: textValue,
           inputType,
           onChange: (value) => {
-            setTextValue(value || '');
+            setTextValue(value || "");
             onChange?.(value);
-          },
+          }
         }}
       />
     </ResponsiveFilter>
@@ -85,11 +86,12 @@ function TextInputFilter({
   title,
   placeholder,
   selectedValue,
-  inputType = 'text',
-  onChange,
+  inputType = "text",
+  onChange
 }: Omit<TextboxFilterProps, 'Icon' | 'defaultValue'>) {
+  
   const { smAndUp } = useBreakpointsContext();
-  const [inputValue, setInputValue] = useState<string>(selectedValue || '');
+  const [inputValue, setInputValue] = useState<string>(selectedValue || "");
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value;
@@ -98,7 +100,7 @@ function TextInputFilter({
   };
 
   const handleClear = () => {
-    setInputValue('');
+    setInputValue("");
     onChange?.(undefined);
   };
 

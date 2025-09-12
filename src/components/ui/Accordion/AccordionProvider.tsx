@@ -1,8 +1,8 @@
 // Local Imports
-import { ReactNode } from 'react';
-import { useId, useUncontrolled } from '@/hooks';
-import { AccordionContextProvider } from './Accordion.context';
-import { PolymorphicComponentProps } from '@/@types/polymorphic';
+import { ReactNode } from "react";
+import { useId, useUncontrolled } from "@/hooks";
+import { AccordionContextProvider } from "./Accordion.context";
+import { PolymorphicComponentProps } from "@/@types/polymorphic";
 
 type AccordionProviderOwnProps = {
   children: ReactNode;
@@ -13,9 +13,10 @@ type AccordionProviderOwnProps = {
   id?: string;
   transitionDuration?: number;
   loop?: boolean;
-};
+}
 
-export type AccordionProviderProps = PolymorphicComponentProps<'div', AccordionProviderOwnProps>;
+export type AccordionProviderProps =
+  PolymorphicComponentProps<"div", AccordionProviderOwnProps>;
 
 export function AccordionProvider({
   children,
@@ -27,12 +28,12 @@ export function AccordionProvider({
   transitionDuration,
   loop,
 }: AccordionProviderProps) {
-  const uid = useId(id, 'accordion');
+  const uid = useId(id, "accordion");
 
   const [_value, handleChange] = useUncontrolled<string | string[]>({
     value,
     defaultValue,
-    finalValue: multiple ? [] : '',
+    finalValue: multiple ? [] : "",
     onChange,
   });
 
@@ -45,7 +46,7 @@ export function AccordionProvider({
         ? _value.filter((selectedValue) => selectedValue !== itemValue)
         : [..._value, itemValue]
       : itemValue === _value
-        ? ''
+        ? ""
         : itemValue;
 
     handleChange(nextValue);

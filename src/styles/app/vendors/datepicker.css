@@ -14,7 +14,9 @@
 .flatpickr-weekdays,
 span.flatpickr-weekday,
 .flatpickr-months .flatpickr-month,
-.flatpickr-current-month .flatpickr-monthDropdown-months .flatpickr-monthDropdown-month,
+.flatpickr-current-month
+  .flatpickr-monthDropdown-months
+  .flatpickr-monthDropdown-month,
 .flatpickr-current-month .flatpickr-monthDropdown-months {
   @apply bg-gray-150 dark:bg-dark-600 dark:text-dark-100 text-gray-600;
 }

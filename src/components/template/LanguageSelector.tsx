@@ -5,14 +5,14 @@ import {
   ListboxOption,
   ListboxOptions,
   Transition,
-} from '@headlessui/react';
-import clsx from 'clsx';
-import { useState } from 'react';
+} from "@headlessui/react";
+import clsx from "clsx";
+import { useState } from "react";
 
 // Local Imports
-import { Button, Spinner } from '@/components/ui';
-import { useLocaleContext } from '@/app/contexts/locale/context';
-import { locales, LocaleCode } from '@/i18n/langs';
+import { Button, Spinner } from "@/components/ui";
+import { useLocaleContext } from "@/app/contexts/locale/context";
+import { locales, LocaleCode } from "@/i18n/langs";
 
 // ----------------------------------------------------------------------
 
@@ -46,7 +46,12 @@ const LanguageSelector = () => {
   return (
     <Listbox as="div" value={locale} onChange={onLanguageSelect}>
       <div className="relative">
-        <ListboxButton as={Button} variant="flat" isIcon className="size-9 rounded-full">
+        <ListboxButton
+          as={Button}
+          variant="flat"
+          isIcon
+          className="size-9 rounded-full"
+        >
           {loading ? (
             <Spinner color="primary" className="size-5" />
           ) : (
@@ -66,7 +71,7 @@ const LanguageSelector = () => {
           leaveTo="opacity-0 translate-y-2"
         >
           <ListboxOptions
-            anchor={{ to: 'bottom end', gap: 8 }}
+            anchor={{ to: "bottom end", gap: 8 }}
             className="dark:border-dark-500 dark:bg-dark-700 z-101 w-min min-w-[10rem] overflow-y-auto rounded-lg border border-gray-300 bg-white py-1 font-medium shadow-lg shadow-gray-200/50 outline-hidden focus-visible:outline-hidden ltr:right-0 rtl:left-0 dark:shadow-none"
           >
             {langs.map((lang) => (
@@ -74,11 +79,11 @@ const LanguageSelector = () => {
                 key={lang.value}
                 className={({ selected, active }) =>
                   clsx(
-                    'relative flex cursor-pointer px-4 py-2 transition-colors select-none',
-                    active && !selected && 'dark:bg-dark-600 bg-gray-100',
+                    "relative flex cursor-pointer px-4 py-2 transition-colors select-none",
+                    active && !selected && "dark:bg-dark-600 bg-gray-100",
                     selected
-                      ? 'bg-primary-600 dark:bg-primary-500 text-white'
-                      : 'dark:text-dark-100 text-gray-800',
+                      ? "bg-primary-600 dark:bg-primary-500 text-white"
+                      : "dark:text-dark-100 text-gray-800",
                   )
                 }
                 value={lang.value}

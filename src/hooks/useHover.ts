@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from "react";
 
 export function useHover<T extends HTMLElement = any>() {
   const [hovered, setHovered] = useState<boolean>(false);
@@ -10,12 +10,12 @@ export function useHover<T extends HTMLElement = any>() {
     const node = ref.current;
 
     if (node) {
-      node.addEventListener('mouseenter', onMouseEnter);
-      node.addEventListener('mouseleave', onMouseLeave);
+      node.addEventListener("mouseenter", onMouseEnter);
+      node.addEventListener("mouseleave", onMouseLeave);
 
       return () => {
-        node?.removeEventListener('mouseenter', onMouseEnter);
-        node?.removeEventListener('mouseleave', onMouseLeave);
+        node?.removeEventListener("mouseenter", onMouseEnter);
+        node?.removeEventListener("mouseleave", onMouseLeave);
       };
     }
 

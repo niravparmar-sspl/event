@@ -1,5 +1,11 @@
-import Fuse, { IFuseOptions, FuseResult } from 'fuse.js';
-import { useMemo, useState, useDeferredValue, SetStateAction, Dispatch } from 'react';
+import Fuse, { IFuseOptions, FuseResult } from "fuse.js";
+import {
+  useMemo,
+  useState,
+  useDeferredValue,
+  SetStateAction,
+  Dispatch,
+} from "react";
 
 interface UseFuseOptions<T> extends IFuseOptions<T> {
   /**
@@ -36,21 +42,29 @@ interface UseFuseResult<T> {
   setQuery: Dispatch<SetStateAction<string>>;
 }
 
-export function useFuse<T>(list: T[], options: UseFuseOptions<T>): UseFuseResult<T> {
-  const [query, setQuery] = useState<string>('');
+export function useFuse<T>(
+  list: T[],
+  options: UseFuseOptions<T>,
+): UseFuseResult<T> {
+  const [query, setQuery] = useState<string>("");
   const deferredQuery = useDeferredValue(query);
 
   // Extract custom options from Fuse options
   const { limit = 10, matchAllOnEmptyQuery = false, ...fuseOptions } = options;
 
   // Memoize the Fuse instance for performance
-  const fuse = useMemo(() => new Fuse<T>(list, fuseOptions), [list, fuseOptions]);
+  const fuse = useMemo(
+    () => new Fuse<T>(list, fuseOptions),
+    [list, fuseOptions],
+  );
 
   // Memoize the search results whenever the query or options change
   const result = useMemo<FuseResult<T>[]>(() => {
     if (!deferredQuery.trim() && matchAllOnEmptyQuery) {
       // Return all items up to the specified limit if the query is empty and matchAllOnEmptyQuery is true
-      return list.slice(0, limit).map((item, index) => ({ item, refIndex: index }));
+      return list
+        .slice(0, limit)
+        .map((item, index) => ({ item, refIndex: index }));
     }
 
     // Perform a fuzzy search using the deferred query

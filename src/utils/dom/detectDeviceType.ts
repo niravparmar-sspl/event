@@ -1,4 +1,4 @@
-import invariant from 'tiny-invariant';
+import invariant from "tiny-invariant";
 
 export type DeviceType =
   | 'tablet'
@@ -26,7 +26,7 @@ interface DevicePattern {
  * @returns The type of the device.
  */
 export function detectDeviceType(
-  nav: Navigator | undefined = typeof window !== 'undefined' ? window.navigator : undefined,
+  nav: Navigator | undefined = typeof window !== 'undefined' ? window.navigator : undefined
 ): DeviceType {
   invariant(nav, 'navigator is not defined');
 

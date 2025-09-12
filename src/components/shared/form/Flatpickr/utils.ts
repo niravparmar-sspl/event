@@ -1,11 +1,11 @@
-import { Instance } from 'flatpickr/dist/types/instance';
-import { DateOption, Options } from 'flatpickr/dist/types/options';
-import invariant from 'tiny-invariant';
-import { FlatpickrProps, HookName, hooks } from './types';
+import { Instance } from "flatpickr/dist/types/instance";
+import { DateOption, Options } from "flatpickr/dist/types/options";
+import invariant from "tiny-invariant";
+import { FlatpickrProps, HookName, hooks } from "./types";
 
 export const getFlatpickrOptions = (props: FlatpickrProps) => {
   const flatpickrOptions = { ...props.options };
-
+  
   const closeHandler = () => {
     if (document.activeElement instanceof HTMLElement) {
       document.activeElement.blur();
@@ -37,7 +37,10 @@ export const getFlatpickrOptions = (props: FlatpickrProps) => {
   return flatpickrOptions;
 };
 
-export const formatDateValue = (instance: Instance, val: DateOption | DateOption[]) => {
+export const formatDateValue = (
+  instance: Instance,
+  val: DateOption | DateOption[],
+) => {
   const dateFormat = instance.config.dateFormat;
 
   if (Array.isArray(val)) {
@@ -54,10 +57,13 @@ export const formatDateValue = (instance: Instance, val: DateOption | DateOption
   return val;
 };
 
-export const formatAndSetValue = (instance: Instance, val: DateOption | DateOption[] | '') => {
-  invariant(instance, 'Flatpickr instance not found');
+export const formatAndSetValue = (
+  instance: Instance,
+  val: DateOption | DateOption[] | "",
+) => {
+  invariant(instance, "Flatpickr instance not found");
 
-  if (val === '') {
+  if (val === "") {
     instance.clear();
     return;
   }
@@ -71,7 +77,7 @@ export const updateFlatpickrOptions = (
   instance: Instance,
   flatpickrOptions: Record<string, any>,
 ) => {
-  invariant(instance, 'Flatpickr instance not found during options update');
+  invariant(instance, "Flatpickr instance not found during options update");
 
   Object.keys(flatpickrOptions).forEach((key) => {
     if (hooks.includes(key as HookName)) {

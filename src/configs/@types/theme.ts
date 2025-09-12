@@ -1,14 +1,20 @@
-import { ToasterProps } from 'sonner';
+import { ToasterProps } from "sonner";
 
 // Define color options
-export type DarkColor = 'cinder' | 'navy' | 'mirage' | 'black' | 'mint';
-export type LightColor = 'slate' | 'gray' | 'neutral';
-export type PrimaryColor = 'indigo' | 'blue' | 'green' | 'amber' | 'purple' | 'rose';
+export type DarkColor = "cinder" | "navy" | "mirage" | "black" | "mint";
+export type LightColor = "slate" | "gray" | "neutral";
+export type PrimaryColor =
+  | "indigo"
+  | "blue"
+  | "green"
+  | "amber"
+  | "purple"
+  | "rose";
 
-export type ThemeMode = 'light' | 'dark' | 'system';
+export type ThemeMode = "light" | "dark" | "system";
 export type IsMonochrome = boolean;
-export type ThemeLayout = 'main-layout' | 'sideblock';
-export type CardSkin = 'bordered' | 'shadow';
+export type ThemeLayout = "main-layout" | "sideblock";
+export type CardSkin = "bordered" | "shadow";
 
 export interface DarkColorScheme {
   name: DarkColor;
@@ -27,7 +33,7 @@ export interface PrimaryColorScheme {
 
 export interface Notification {
   isExpanded: boolean;
-  position: ToasterProps['position'];
+  position: ToasterProps["position"];
   visibleToasts: number;
 }
 

@@ -1,15 +1,15 @@
 // Import Dependencies
-import { useMemo, useState } from 'react';
-import { useLocation } from 'react-router';
+import { useMemo, useState } from "react";
+import { useLocation } from "react-router";
 
 // Local Imports
-import { useBreakpointsContext } from '@/app/contexts/breakpoint/context';
-import { useSidebarContext } from '@/app/contexts/sidebar/context';
-import { navigation } from '@/app/navigation';
-import { useDidUpdate } from '@/hooks';
-import { isRouteActive } from '@/utils/isRouteActive';
-import { MainPanel } from './MainPanel';
-import { PrimePanel } from './PrimePanel';
+import { useBreakpointsContext } from "@/app/contexts/breakpoint/context";
+import { useSidebarContext } from "@/app/contexts/sidebar/context";
+import { navigation } from "@/app/navigation";
+import { useDidUpdate } from "@/hooks";
+import { isRouteActive } from "@/utils/isRouteActive";
+import { MainPanel } from "./MainPanel";
+import { PrimePanel } from "./PrimePanel";
 
 // ----------------------------------------------------------------------
 
@@ -26,14 +26,18 @@ export function Sidebar() {
     [],
   );
 
-  const [activeSegmentPath, setActiveSegmentPath] = useState<SegmentPath>(initialSegment?.path);
+  const [activeSegmentPath, setActiveSegmentPath] = useState<SegmentPath>(
+    initialSegment?.path,
+  );
 
   const currentSegment = useMemo(() => {
     return navigation.find((item) => item.path === activeSegmentPath);
   }, [activeSegmentPath]);
 
   useDidUpdate(() => {
-    const activePath = navigation.find((item) => isRouteActive(item.path, pathname))?.path;
+    const activePath = navigation.find((item) =>
+      isRouteActive(item.path, pathname),
+    )?.path;
 
     setActiveSegmentPath(activePath);
   }, [pathname]);
@@ -49,7 +53,11 @@ export function Sidebar() {
         activeSegmentPath={activeSegmentPath}
         setActiveSegmentPath={setActiveSegmentPath}
       />
-      <PrimePanel close={close} currentSegment={currentSegment} pathname={pathname} />
+      <PrimePanel
+        close={close}
+        currentSegment={currentSegment}
+        pathname={pathname}
+      />
     </>
   );
 }

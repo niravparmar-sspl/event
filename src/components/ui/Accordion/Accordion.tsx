@@ -1,13 +1,16 @@
 // Import Dependencies
-import { ElementType, ReactNode, forwardRef, ForwardedRef } from 'react';
+import { ElementType, ReactNode, forwardRef, ForwardedRef } from "react";
 
 // Local imports
-import { AccordionProvider } from './AccordionProvider';
-import { PolymorphicComponentProps, PolymorphicRef } from '@/@types/polymorphic';
+import { AccordionProvider } from "./AccordionProvider";
+import {
+  PolymorphicComponentProps,
+  PolymorphicRef,
+} from "@/@types/polymorphic";
 
 // -----------------------------------------------------------------------------
 
-type AccordionOwnProps<E extends ElementType = 'div'> = {
+type AccordionOwnProps<E extends ElementType = "div"> = {
   component?: E;
   id?: string;
   children?: ReactNode;
@@ -19,13 +22,11 @@ type AccordionOwnProps<E extends ElementType = 'div'> = {
   loop?: boolean;
 };
 
-export type AccordionProps<E extends ElementType = 'div'> = PolymorphicComponentProps<
-  E,
-  AccordionOwnProps<E>
->;
+export type AccordionProps<E extends ElementType = "div"> =
+  PolymorphicComponentProps<E, AccordionOwnProps<E>>;
 
 const AccordionInner = forwardRef(
-  <E extends ElementType = 'div'>(props: any, ref: ForwardedRef<any>) => {
+  <E extends ElementType = "div">(props: any, ref: ForwardedRef<any>) => {
     const {
       component,
       id,
@@ -39,7 +40,7 @@ const AccordionInner = forwardRef(
       ...rest
     } = props as AccordionProps<E>;
 
-    const Component = component || 'div';
+    const Component = component || "div";
 
     return (
       <AccordionProvider
@@ -59,11 +60,11 @@ const AccordionInner = forwardRef(
   },
 );
 
-type AccordionComponent = (<E extends ElementType = 'div'>(
+type AccordionComponent = (<E extends ElementType = "div">(
   props: AccordionProps<E> & { ref?: PolymorphicRef<E> },
 ) => ReactNode) & { displayName?: string };
 
 const Accordion = AccordionInner as AccordionComponent;
-Accordion.displayName = 'Accordion';
+Accordion.displayName = "Accordion";
 
 export { Accordion };

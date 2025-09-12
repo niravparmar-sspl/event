@@ -7,12 +7,12 @@ import {
   InputHTMLAttributes,
   useCallback,
   useMemo,
-} from 'react';
-import flatpickr from 'flatpickr';
-import type { Instance } from 'flatpickr/dist/types/instance';
+} from "react";
+import flatpickr from "flatpickr";
+import type { Instance } from "flatpickr/dist/types/instance";
 
-import { FlatpickrProps, FlatpickrRef, hooks, callbacks } from './types';
-import { formatDateValue, formatAndSetValue } from './utils';
+import { FlatpickrProps, FlatpickrRef, hooks, callbacks } from "./types";
+import { formatDateValue, formatAndSetValue } from "./utils";
 
 const Flatpickr = forwardRef<FlatpickrRef, FlatpickrProps>((props, ref) => {
   const {
@@ -73,11 +73,14 @@ const Flatpickr = forwardRef<FlatpickrRef, FlatpickrProps>((props, ref) => {
     if (!elementRef.current) return;
 
     try {
-      const instance = flatpickr(elementRef.current, flatpickrOptions) as Instance;
+      const instance = flatpickr(
+        elementRef.current,
+        flatpickrOptions,
+      ) as Instance;
 
       fpRef.current = instance;
 
-      if (value !== undefined && value !== '') {
+      if (value !== undefined && value !== "") {
         formatAndSetValue(instance, value);
       }
 
@@ -85,7 +88,7 @@ const Flatpickr = forwardRef<FlatpickrRef, FlatpickrProps>((props, ref) => {
         onCreate(instance);
       }
     } catch (error) {
-      console.error('Error initializing flatpickr:', error);
+      console.error("Error initializing flatpickr:", error);
     }
   }, [flatpickrOptions, value, onCreate]);
 
@@ -145,11 +148,11 @@ const Flatpickr = forwardRef<FlatpickrRef, FlatpickrProps>((props, ref) => {
   }, [restProps]);
 
   const getFormattedValue = useCallback(() => {
-    if (value === undefined || value === '') {
+    if (value === undefined || value === "") {
       if (defaultValue && fpRef.current) {
         return formatDateValue(fpRef.current, defaultValue);
       }
-      return defaultValue || '';
+      return defaultValue || "";
     }
 
     if (fpRef.current) {
@@ -166,7 +169,10 @@ const Flatpickr = forwardRef<FlatpickrRef, FlatpickrProps>((props, ref) => {
   }
 
   return wrap ? (
-    <div {...(filteredProps as HTMLAttributes<HTMLDivElement>)} ref={handleElementRef}>
+    <div
+      {...(filteredProps as HTMLAttributes<HTMLDivElement>)}
+      ref={handleElementRef}
+    >
       {children}
     </div>
   ) : (
@@ -178,6 +184,6 @@ const Flatpickr = forwardRef<FlatpickrRef, FlatpickrProps>((props, ref) => {
   );
 });
 
-Flatpickr.displayName = 'Flatpickr';
+Flatpickr.displayName = "Flatpickr";
 
 export { Flatpickr };

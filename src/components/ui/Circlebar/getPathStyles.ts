@@ -20,7 +20,7 @@ export function getPathStyles(
   const pathStyle: React.CSSProperties = {
     strokeDasharray: `${(value / 100) * (len - gapDegree)}px ${100 * 8}px`,
     strokeDashoffset: `-${gapDegree / 2}px`,
-    transformOrigin: offsetDegree ? 'center' : undefined,
+    transformOrigin: offsetDegree ? "center" : undefined,
     transform: offsetDegree ? `rotate(${offsetDegree}deg)` : undefined,
   };
 

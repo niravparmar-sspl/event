@@ -1,4 +1,4 @@
-import { NavigationType } from '@/constants/app';
+import { NavigationType } from "@/constants/app";
 
 export interface NavigationTree {
   id: string;

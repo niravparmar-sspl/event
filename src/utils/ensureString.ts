@@ -5,4 +5,5 @@
  * @returns The input value as a string, or an empty string if the input is `null` or `undefined`.
  */
 
-export const ensureString = (val: unknown): string => (val == null ? '' : String(val));
+export const ensureString = (val: unknown): string =>
+  val == null ? "" : String(val);

@@ -1,14 +1,14 @@
 // Import Dependencies
-import { Dispatch, ElementType, SetStateAction } from 'react';
-import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router';
+import { Dispatch, ElementType, SetStateAction } from "react";
+import { useTranslation } from "react-i18next";
+import { Link } from "react-router";
 
 // Local Imports
-import { ScrollShadow } from '@/components/ui';
-import { useSidebarContext } from '@/app/contexts/sidebar/context';
-import { Item } from './item';
-import { NavigationTree } from '@/@types/navigation';
-import { SegmentPath } from '../..';
+import { ScrollShadow } from "@/components/ui";
+import { useSidebarContext } from "@/app/contexts/sidebar/context";
+import { Item } from "./item";
+import { NavigationTree } from "@/@types/navigation";
+import { SegmentPath } from "../..";
 
 // ----------------------------------------------------------------------
 
@@ -18,7 +18,11 @@ export interface MenuProps {
   setActiveSegmentPath?: Dispatch<SetStateAction<SegmentPath>>;
 }
 
-export function Menu({ nav, setActiveSegmentPath, activeSegmentPath }: MenuProps) {
+export function Menu({
+  nav,
+  setActiveSegmentPath,
+  activeSegmentPath,
+}: MenuProps) {
   const { t } = useTranslation();
   const { isExpanded, open } = useSidebarContext();
 
@@ -30,10 +34,10 @@ export function Menu({ nav, setActiveSegmentPath, activeSegmentPath }: MenuProps
   };
 
   const getProps = ({ path, type, title, transKey }: NavigationTree) => {
-    const isLink = type === 'item';
+    const isLink = type === "item";
 
     return {
-      component: isLink ? Link : ('button' as ElementType),
+      component: isLink ? Link : ("button" as ElementType),
       ...(isLink ? { to: path } : {}),
       onClick: isLink ? undefined : () => handleSegmentSelect(path as string),
       isActive: path === activeSegmentPath,

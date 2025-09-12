@@ -1,3 +1,5 @@
-import { dashboards } from './segments/dashboards';
+import { dashboards } from "./segments/dashboards";
 
-export const navigation = [dashboards];
+export const navigation = [
+  dashboards,
+];

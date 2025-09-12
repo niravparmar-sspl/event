@@ -1,8 +1,8 @@
 // Import Dependencies
 
 // Local Imports
-import { Checkbox } from '@/components/ui';
-import { Row, Table } from '@tanstack/react-table';
+import { Checkbox } from "@/components/ui";
+import { Row, Table } from "@tanstack/react-table";
 
 // ----------------------------------------------------------------------
 

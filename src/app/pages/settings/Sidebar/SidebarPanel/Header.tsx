@@ -1,12 +1,12 @@
 // Import Dependencies
-import { ChevronLeftIcon } from '@heroicons/react/20/solid';
-import { useTranslation } from 'react-i18next';
+import { ChevronLeftIcon } from "@heroicons/react/20/solid";
+import { useTranslation } from "react-i18next";
 
 // Local Imports
-import { useSidebarContext } from '@/app/contexts/sidebar/context';
-import { Avatar, Button } from '@/components/ui';
-import { settings } from '@/app/navigation/segments/settings';
-import { navigationIcons } from '@/app/navigation/icons';
+import { useSidebarContext } from "@/app/contexts/sidebar/context";
+import { Avatar, Button } from "@/components/ui";
+import { settings } from "@/app/navigation/segments/settings";
+import { navigationIcons } from "@/app/navigation/icons";
 
 // ----------------------------------------------------------------------
 
@@ -21,7 +21,7 @@ export function Header() {
 
   const { t } = useTranslation();
 
-  const title = t(settings.transKey ?? '') || settings.title;
+  const title = t(settings.transKey ?? "") || settings.title;
 
   return (
     <div className="relative flex h-18 w-full shrink-0 items-center justify-between pl-4 pr-1 rtl:pl-1 rtl:pr-4">

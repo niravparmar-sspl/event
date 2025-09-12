@@ -1,4 +1,4 @@
-import { isServer } from '../isServer';
+import { isServer } from "../isServer";
 
 /**
  * Detects if the device supports touch events.
@@ -8,5 +8,9 @@ import { isServer } from '../isServer';
 export function detectTouch(): boolean {
   if (isServer) return false;
 
-  return window.ontouchstart === null && window.ontouchmove === null && window.ontouchend === null;
+  return (
+    window.ontouchstart === null &&
+    window.ontouchmove === null &&
+    window.ontouchend === null
+  );
 }

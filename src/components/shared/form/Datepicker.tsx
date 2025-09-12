@@ -1,26 +1,33 @@
 // Import Dependencies
-import { CalendarIcon } from '@heroicons/react/24/solid';
-import clsx from 'clsx';
-import { forwardRef, useEffect, useRef, useState, useMemo } from 'react';
-import { BaseOptions } from 'flatpickr/dist/types/options';
+import { CalendarIcon } from "@heroicons/react/24/solid";
+import clsx from "clsx";
+import { forwardRef, useEffect, useRef, useState, useMemo } from "react";
+import { BaseOptions } from "flatpickr/dist/types/options";
 // import Flatpickr from "react-flatpickr";
-import flatpickrCSS from 'flatpickr/dist/themes/light.css?inline';
+import flatpickrCSS from "flatpickr/dist/themes/light.css?inline";
 
 // Local Imports
-import { Input, InputProps } from '@/components/ui';
-import { useLocaleContext } from '@/app/contexts/locale/context';
-import { useMergedRef } from '@/hooks';
-import { locales } from '@/i18n/langs';
-import { injectStyles, insertStylesToHead, makeStyleTag } from '@/utils/dom/injectStylesToHead';
+import { Input, InputProps } from "@/components/ui";
+import { useLocaleContext } from "@/app/contexts/locale/context";
+import { useMergedRef } from "@/hooks";
+import { locales } from "@/i18n/langs";
+import {
+  injectStyles,
+  insertStylesToHead,
+  makeStyleTag,
+} from "@/utils/dom/injectStylesToHead";
 
-import { Flatpickr, FlatpickrProps, FlatpickrRef } from './Flatpickr';
+import { Flatpickr, FlatpickrProps, FlatpickrRef } from "./Flatpickr";
 
 // ----------------------------------------------------------------------
 
 // Define prop types for the DatePicker component
 interface DatePickerProps
-  extends Omit<FlatpickrProps, 'options'>,
-    Omit<InputProps<'input'>, 'defaultValue' | 'value' | 'onChange' | 'prefix' | 'type'> {
+  extends Omit<FlatpickrProps, "options">,
+    Omit<
+      InputProps<"input">,
+      "defaultValue" | "value" | "onChange" | "prefix" | "type"
+    > {
   options?: Partial<BaseOptions>;
   isCalendar?: boolean;
   hasCalenderIcon?: boolean;
@@ -37,7 +44,13 @@ insertStylesToHead(sheet);
 
 const DatePicker = forwardRef<FlatpickrRef, DatePickerProps>(
   (
-    { options: userOptions, className, isCalendar = false, hasCalenderIcon = true, ...props },
+    {
+      options: userOptions,
+      className,
+      isCalendar = false,
+      hasCalenderIcon = true,
+      ...props
+    },
     ref,
   ) => {
     const flatpickrRef = useRef<FlatpickrRef | null>(null);
@@ -67,9 +80,10 @@ const DatePicker = forwardRef<FlatpickrRef, DatePickerProps>(
     const mergedRef = useMergedRef(flatpickrRef, ref);
 
     useEffect(() => {
-      const calendarContainer = flatpickrRef.current?._flatpickr?.calendarContainer;
+      const calendarContainer =
+        flatpickrRef.current?._flatpickr?.calendarContainer;
       if (calendarContainer) {
-        calendarContainer.classList.toggle('is-calendar', isCalendar);
+        calendarContainer.classList.toggle("is-calendar", isCalendar);
       }
     }, [isCalendar]);
 
@@ -80,7 +94,10 @@ const DatePicker = forwardRef<FlatpickrRef, DatePickerProps>(
         ) : (
           <Input
             ref={ref}
-            prefix={!userOptions?.inline && hasCalenderIcon && <CalendarIcon className="size-5" />}
+            prefix={
+              !userOptions?.inline &&
+              hasCalenderIcon && <CalendarIcon className="size-5" />
+            }
             readOnly
             {...props}
           />
@@ -91,7 +108,7 @@ const DatePicker = forwardRef<FlatpickrRef, DatePickerProps>(
 
     return (
       <Flatpickr
-        className={clsx('cursor-pointer', isCalendar && 'hidden', className)}
+        className={clsx("cursor-pointer", isCalendar && "hidden", className)}
         options={options}
         ref={mergedRef}
         {...props}

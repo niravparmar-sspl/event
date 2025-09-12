@@ -1,10 +1,10 @@
 // Import Dependencies
-import { ElementType } from 'react';
-import { EllipsisHorizontalIcon } from '@heroicons/react/20/solid';
-import clsx from 'clsx';
+import { ElementType } from "react";
+import { EllipsisHorizontalIcon } from "@heroicons/react/20/solid";
+import clsx from "clsx";
 
 // Local Imports
-import { usePaginationContext } from './Pagination.context';
+import { usePaginationContext } from "./Pagination.context";
 
 // ----------------------------------------------------------------------
 
@@ -15,14 +15,14 @@ export const PaginationDots = ({ icon }: { icon?: ElementType }) => {
   return (
     <div
       className={clsx(
-        'pagination-control pagination-control-icon',
+        "pagination-control pagination-control-icon",
         ctx.classNames?.control,
         ctx.classNames?.controlIcon,
       )}
     >
-      <Icon className={clsx('pagination-icon', ctx.classNames?.icon)} />
+      <Icon className={clsx("pagination-icon", ctx.classNames?.icon)} />
     </div>
   );
 };
 
-PaginationDots.displayName = 'PaginationDots';
+PaginationDots.displayName = "PaginationDots";

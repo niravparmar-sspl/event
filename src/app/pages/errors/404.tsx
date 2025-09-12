@@ -1,12 +1,12 @@
 // Import Dependencies
-import { Link } from 'react-router';
+import { Link } from "react-router";
 
 // Local Imports
-import Error404Magnify from '@/assets/illustrations/error-404-magnify.svg?react';
-import { Page } from '@/components/shared/Page';
-import { Button } from '@/components/ui';
-import { useThemeContext } from '@/app/contexts/theme/context';
-import { useHover } from '@/hooks';
+import Error404Magnify from "@/assets/illustrations/error-404-magnify.svg?react";
+import { Page } from "@/components/shared/Page";
+import { Button } from "@/components/ui";
+import { useThemeContext } from "@/app/contexts/theme/context";
+import { useHover } from "@/hooks";
 
 // ----------------------------------------------------------------------
 
@@ -20,12 +20,10 @@ export default function Error404() {
         <div className="w-full max-w-2xl p-6 text-center">
           <Error404Magnify
             className="w-full"
-            style={
-              {
-                ['--primary' as string]: isDark ? primary[500] : primary[600],
-                ['--primary-light' as string]: primary[300],
-              } as React.CSSProperties
-            }
+            style={{
+              ["--primary" as string]: isDark ? primary[500] : primary[600],
+              ["--primary-light" as string]: primary[300],
+            } as React.CSSProperties}
           />
           <p className="pt-4 text-xl font-semibold text-gray-800 dark:text-dark-50">
             Oops. This Page Not Found.
